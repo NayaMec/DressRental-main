@@ -1,0 +1,19 @@
+Contrato Anunciante Teste
+{{ anunciante.nome }}
+{{ nacionalidade }}
+{{ anunciante.cpf|default:"______________" }}
+{{ anunciante.logradouro|default:"_____________________________" }}
+{{ anunciante.bairro|default:"_______________" }}
+{{ anunciante.cidade|default:"_______________" }}
+{{ anunciante.uf|default:"____" }}
+{{ anunciante.telefone|default:"______________" }}
+{{ percentual_anunciante|percentage_words}}
+{{ percentual_locadora|percentage_words }}
+{{ data|date:"j \d\e F \d\e Y"|lower }}
+{% for item in anunciante.get_itens_ativos %}
+{{ item.referencia }}
+{{ item.data_entrada|date:"d/m/Y" }}
+{{ item.descricao|default:"" }}
+{{ item.valor_aluguel }}
+{{ item.valor_caucao }}
+{% endfor %}

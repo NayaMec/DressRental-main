@@ -1,0 +1,31 @@
+<html>
+<head>
+    <meta http-equiv=Content-Type content="text/html; charset=utf-8">
+    <style>
+        {% include 'aluguel/style.css' %}
+    </style>
+</head>
+<body>
+    <div>
+        <p class=centralizado>{% include 'aluguel/logo.html' %}</p>
+        <p><span>&nbsp;</span></p>
+        <p><b><span>Locadora: DressRental Vitória - Locação de Vestuários e Acessórios Ltda.</span></b><span>,
+            pessoa jurídica de direito privado, inscrita no CNPJ sob o n.20.762.273/0001-80 localizada na Av. 
+            João Batista Parra, 35, sala 22, Praia do Suá, Vitória, Espírito Santo CEP: 29052-120.</span></p>
+
+        <p><b><span>&nbsp;</span></b></p>
+
+        <p>
+            {% include 'aluguel/locataria.html' %}
+        </p>
+
+        {% include 'aluguel/clausulas_padrao.html' with local="Vitória - ES" %}
+
+        {% include 'aluguel/assinatura.html' %}
+
+        {% include 'aluguel/declaracao_retirada.html' with local="VITÓRIA" %}
+
+    </div>
+
+</body>
+</html>

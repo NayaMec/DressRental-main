@@ -1,0 +1,15 @@
+[run]
+branch = True
+source = .
+omit =
+    */node_modules/*
+    manage.py
+    app/*.py
+    */admin.py
+    */apps.py
+    */migrations/*
+    */management/commands/*
+
+[report]
+show_missing = True
+skip_covered = True

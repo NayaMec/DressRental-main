@@ -1,0 +1,545 @@
+<html>
+
+<head>
+    <meta http-equiv=Content-Type content="text/html; charset=utf-8">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 2.35cm 0.8cm 1.8cm 0.8cm
+        }
+
+        p {
+            margin-top: 0cm;
+            margin-right: 0cm;
+            margin-left: 0cm;
+            margin-bottom: 0cm;
+            margin-bottom: .0001pt;
+            text-align: justify;
+            line-height: 115%;
+        }
+
+        span {
+            font-size: 10.0pt;
+            line-height: 115%;
+            font-family: "Times New Roman", serif;
+        }
+
+        .centralizado {
+            text-align: center;
+        }
+
+        .numerado,
+        .lista {
+            margin-bottom: 0cm;
+            text-align: justify;
+            line-height: 115%;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .lista span {
+            display: block;
+            margin-left: 55px;
+        }
+
+        .lista span.numero {
+            display: block;
+            float: left;
+            width: 35px;
+            text-align: right;
+            margin-left: 0px;
+        }
+
+        .numerado>span {
+            margin-left: 8px;
+        }
+
+        .numerado>b {
+            display: block;
+            float: left;
+            margin-left: -25px;
+        }
+
+        .valores {
+            border-collapse: collapse;
+            border: none;
+        }
+
+        .valores th {
+            border: solid black 1.0pt;
+            padding: 0cm 5.4pt 0cm 5.4pt;
+            height: 15pt;
+            font-weight: normal;
+        }
+
+        .valores td {
+            border: solid black 1.0pt;
+            border-top: none;
+            padding: 0cm 5.4pt 0cm 5.4pt;
+            height: 18.45pt;
+        }
+
+        .itens {
+            border-collapse: collapse;
+            border: none;
+            width: 100%;
+        }
+
+        .itens th {
+            border: inset black 1.0pt;
+            background: #E6E6E6;
+            padding: 3.0pt 3.0pt 3.0pt 3.0pt;
+            height: 16.0pt;
+        }
+
+        .itens td {
+            border: inset black 1.0pt;
+            padding: 3.0pt 3.0pt 3.0pt 3.0pt;
+            height: 12.0pt;
+        }
+
+        .assinatura td {
+            padding: 0cm 40pt 0cm 8pt;
+            height: 70pt;
+        }
+
+        body>div {
+            margin: 0cm 2cm;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div>
+
+        <p><b><span>Parceira Locadora: My Closet – Locação de Vestuários e Acessórios
+                    Ltda.</span></b><span>, pessoa jurídica de direito
+                privado, inscrita no CNPJ sob o n. ____________________, localizada na Rua João
+                Batista Parra, n. 35, bairro Praia do Suá, Vitória, ES, CEP: 29050-330, e-mail
+                contato@DressRental.com.</span></p>
+
+        <p><b><span>&nbsp;</span></b></p>
+
+        <p>
+            <b><span>Parceira Proprietária: {{ anunciante.nome }}</span></b><span>, {{ nacionalidade }}, inscrita no CPF {{ anunciante.cpf|default:"______________" }}, residente e domiciliada na {{ anunciante.logradouro|default:"_____________________________" }}, {{ anunciante.bairro|default:"_______________" }}, {{ anunciante.cidade|default:"_______________" }}, {{ anunciante.uf|default:"____" }}, telefone {{ anunciante.telefone|default:"______________" }}.</span>
+        </p>
+
+        <p><b><span>&nbsp;</span></b></p>
+
+        <p><b><span>Considerando:</span></b></p>
+
+        <p><span>&nbsp;</span></p>
+
+        <p class=lista>
+            <span class=numero>I.</span>
+            <span>Que a Parceira Locadora é uma empresa locadora de artigos de festa, próprios e de
+                terceiros;</span>
+        </p>
+
+        <p class=lista>
+            <span class=numero>II.</span>
+            <span>Que a Parceira Proprietária
+                possui o(s) objeto(s) descrito(s) na Cláusula 1ª e deseja disponibilizá-los à
+                Parceira Locadora, para tentativa de locação às suas clientes;</span>
+        </p>
+
+        <p><span>&nbsp;</span></p>
+
+        <p><span>As
+                Parceiras acima descritas firmam o presente Instrumento de Parceria para
+                Locação de Vestidos e/ou Acessórios de Festa, que se rege pelas cláusulas
+                seguintes. </span></p>
+
+        <p><span>&nbsp;</span></p>
+
+        <p><b><span>Cláusula 1ª – Objeto.</span></b></p>
+
+        <p><span>&nbsp;</span></p>
+
+        <p class=numerado>
+            <b><span>1.1.</span></b>
+            <span>&nbsp;A Parceira Proprietária
+                entrega o(s) objeto(s) abaixo descrito(s) (doravante denominados conjuntamente Objeto)
+                à Parceira Locadora, que, por sua vez, compromete-se à disponibilizá-lo em seu
+                estabelecimento, para locação por terceiros:</span></p>
+
+        <p><span>&nbsp;</span></p>
+
+        <table class=itens>
+            <tr>
+                <th style="width:44pt">
+                    <p><b><span>Código</span></b></p>
+                </th>
+                <th style="width:46pt">
+                    <p><b><span>Data Entrega</span></b></p>
+                </th>
+                <th style="width:140pt">
+                    <p><b><span>Descrição</span></b></p>
+                </th>
+                <th>
+                    <p><b><span>Observação</span></b></p>
+                </th>
+            </tr>
+            {% for item in anunciante.get_itens_ativos %}
+            <tr>
+                <td>
+                    <p><span><span>{{ item.referencia }}</span></span></p>
+                </td>
+                <td>
+                    <p><span><span>{{ item.data_entrada|date:"d/m/Y" }}</span></span></p>
+                </td>
+                <td>
+                    <p><span><span>{{ item.descricao|default:"" }}</span></span></p>
+                </td>
+                <td>
+                    <p><span>&nbsp;</span></p>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >1.2.</span></b>
+            <span >A Parceira Proprietária
+                declara ter plena ciência de que a Parceira Locadora não está obrigada a
+                efetuar qualquer locação, o que dependerá da intenção de suas clientes. </span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p ><b><span >Cláusula 2ª - Locação.</span></b></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.1.</span></b><span >A Parceira Proprietária
+                estipula os seguintes valores, a serem pagos pelas clientes da Parceira
+                Locadora, caso seja efetivada a locação:</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <table class=valores>
+            <tr>
+                <th>
+                    <p ><span >N. do Objeto </span></p>
+                </th>
+                <th>
+                    <p ><span >Locação Inicial<br />(R$)</span></p>
+                </th>
+                <th>
+                    <p ><span >Caução Inicial<br />(R$)</span></p>
+                </th>
+                <th>
+                    <p ><span >Locação Mínima<br />(R$)</span></p>
+                </th>
+                <th>
+                    <p ><span >Caução Mínima<br />(R$)</span></p>
+                </th>
+            </tr>
+            {% for item in anunciante.get_itens_ativos %}
+            <tr>
+                <td>
+                    <p ><span><span >{{ item.referencia }}</span></span></p>
+                </td>
+                <td>
+                    <p ><span><span >{{ item.valor_aluguel }}</span></span></p>
+                </td>
+                <td>
+                    <p ><span><span >{{ item.valor_caucao }}</span></span></p>
+                </td>
+                <td>
+                    <p ><span >&nbsp;</span></p>
+                </td>
+                <td>
+                    <p ><span >&nbsp;</span></p>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.2.</span></b><span >A Parceira Proprietária
+                declara ter plena ciência de que o Objeto é delicado, frágil e de fácil
+                danificação, bem como de que desgasta-se com o tempo, inclusive com a mera
+                prova pelas clientes, e de que sofre desgaste com a simples lavagem, ainda que
+                feita por lavanderia especializada. Assim, considerando-se que o Objeto possui
+                vida útil, o valor da locação e da caução serão reduzidos na proporção máxima
+                de 20% a cada locação, conforme avaliação feita pela Parceira Locadora.</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.3.</span></b><span >Se as partes verificarem que o
+                valor de locação ajustado neste Instrumento tornou-se incompatível com o preço
+                de mercado, poderão, de comum acordo, reajustar os valores. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.4.</span></b><span >Do valor da locação efetivada
+                do Objeto serão descontados os tributos incidentes e taxas de cartão de
+                crédito/débito. A quantia remanescente será distribuída entre as partes, na
+                proporção de {{ percentual_locadora|percentage_words }} para a Parceira Proprietária e de {{ percentual_anunciante|percentage_words}} para a Parceira Locadora.</span>
+        </p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.5.</span></b><span >As partes poderão, ainda, de
+                comum acordo, ajustar que será descontada da parte devida à Parceira
+                Proprietária em locação futura o pagamento de taxa de manutenção periódica,
+                para reparo e/ou reposição de partes do Objeto, em decorrência, por exemplo, de
+                desgaste de pérolas e de paetês, e para reposição de tule italiano e <i>svarovski.
+                </i></span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.6.</span></b><span >O pagamento será feito
+                pessoalmente à Parceira Proprietária, na sede da Parceira Locadora, mediante
+                recibo, no horário de funcionamento desta. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.7.</span></b><span >Após a realização da locação,
+                a Parceira Locadora compromete-se a efetuar o repasse do valor devido à
+                Parceira Proprietária no prazo máximo de 03 (três) meses. Após ser solicitado o
+                comparecimento da Parceira Proprietária para retirada do valor que lhe é devido
+                pela locação, esta deverá fazê-lo no prazo máximo de 06 meses, sob pena de o
+                valor ser encaminhado para doação a instituições não governamentais de escolha
+                da Parceira Locadora.</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.8.</span></b><span >Quando da entrega do Objeto
+                para locação, a Parceira Locadora compromete-se a exigir das clientes caução
+                (em cheque ou outra forma de garantia), para a hipótese de perda ou
+                deterioração total do Objeto, ressalvado o desgaste natural de uso. Quando da
+                devolução do Objeto pela cliente, caberá à Parceira Locadora a verificação de
+                seu estado e, sendo constatada a deterioração total ou caso a devolução do
+                Objeto não ocorra, a caução será repassada à Parceira Proprietária, que também
+                receberá {{ percentual_anunciante|percentage_words}} do
+                valor pago pela locação na forma da Cláusula 2.4.</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.9.</span></b><span >Entende-se por deterioração
+                total do Objeto dano expressivo decorrente de fato único (isto é, não
+                decorrente de desgaste natural), que inviabilize a sua utilização, tais como
+                manchas significativas e rasgos consideráveis em altura superiora 10 (dez)
+                centímetros da barra do vestido e impossíveis de serem costurados. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >2.10.</span></b><span >A Parceira Locadora não será
+                responsabilizada caso a caução entregue pela cliente não tenha fundos ou não
+                seja compensada/recebida por qualquer outro motivo, podendo a Parceira
+                Proprietária adotar todas as medidas para cobrança da caução diretamente em
+                face da cliente </span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p ><b><span >Cláusula 3ª –
+                    Rescisão.</span></b></p>
+
+        <p ><b><span >&nbsp;</span></b></p>
+
+        <p class=numerado><b><span >3.1.</span></b><span >A presente parceira poderá ser
+                extinta, independentemente de justificativa, por qualquer das partes, desde que
+                observadas as condições previstas nesta Parceria.</span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >3.2.</span></b><span >Se solicitada pela Parceria
+                Proprietária,
+                a extinção da parceria somente poderá ocorrer em observância do disposto na
+                Cláusula abaixo. Neste caso, caberá a esta comparecer ao estabelecimento da
+                Parceira Locadora para retirada do Objeto, no prazo máximo de 06 (seis) meses
+                contados da solicitação da rescisão, sob pena de o Objeto doado para
+                instituições não governamentais de escolha da Parceira Locadora.</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >3.3.</span></b><span >Se a Parceria Proprietária
+                desejar retirar o Objeto do estabelecimento da Parceira Locadora: a) não
+                havendo reserva, o Objeto deverá ser solicitado com antecedência mínima de 30
+                dias, mediante pagamento prévio de custas à Parceira Locadora para envio postal com
+                Aviso de Recebimento ou mediante retirada pessoal; b) havendo reserva, o Objeto
+                somente poderá ser retirado do estabelecimento pela Parceira Proprietária após
+                a efetivação das locações para as quais já tenham sido feitas reservas, ficando
+                vedada, inclusive, a retirada do Objeto para uso próprio. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >3.4.</span></b><span >Se solicitada pela Parceira Locadora,
+                a extinção será imediata, devendo a Parceira Proprietária comparecer ao
+                estabelecimento daquela para retirada do Objeto, no prazo máximo de 06 (seis)
+                meses contatos da solicitação da rescisão, sob pena de o Objeto doado para
+                instituições não governamentais de escolha da Parceira Locadora.</span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >3.5.</span></b><span >Em caso de rescisão desta
+                parceria: a) se a devolução do objeto ocorrer no estabelecimento da Parceira
+                Locadora, a Parceira Proprietária ou quem esta indicar para fazer a retirada deverá
+                fazer a verificação imediata do seu estado, registrando por escrito toda e
+                qualquer reclamação no ato da entrega, sob pena de preclusão; b) se a devolução
+                do objeto ocorrer pela via postal, a Parceira Proprietária deverá efetuar
+                previamente o pagamento dos custos para envio com Aviso de Recebimento e terá o
+                prazo de 02 (dois) dias contados da data do recebimento para registrar por
+                escrito toda e qualquer reclamação relativa ao estado do Objeto, sob pena de
+                preclusão.</span></p>
+
+        <p ><b><span >&nbsp;</span></b></p>
+
+        <p class=numerado><b><span >Cláusula 4ª –
+                    Disposições gerais.                </span></b></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.1.</span></b><span >As Parceiras declaram ter
+                plena ciência de que a presente parceria implica na divisão de ônus e bônus
+                relacionadas ao Objeto, com exceção daqueles expressamente atribuídos em
+                contrato a uma das Partes. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.2.</span></b><span >Em caso de perda ou dano
+                irreparável do Objeto não decorrente de comprovado dolo da Parceira Locadora,
+                está fica isenta do pagamento de qualquer indenização. Caso comprovado o dolo
+                da Parceira Locadora, esta deverá indenizar a Parceira Proprietária no valor equivalente
+                à caução cobrada nas locações à época do ocorrido. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.3.</span></b><span >Se o Objeto for danificado
+                quando alguém o estiver provando, a Parceira Locadora não será
+                responsabilizada, sob nenhuma hipótese, podendo, por mera liberalidade, efetuar
+                o conserto gratuitamente ou repassar o custo do conserto à Parceira
+                Proprietária, mediante autorização prévia. Poderá ainda a Parceira Locadora
+                optar por não efetuar nenhuma das medidas descritas e devolver o Objeto à
+                Parceira Proprietária.  </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.4.</span></b><span >Não será considerado perda
+                e/ou deterioração o desgaste natural do uso e desgaste decorrente de lavagem.
+                Entende-se por desgaste natural do uso desgaste do tecido, fios puxados,
+                perda/desgaste de pedraria, furos em tule italiano, pequenos danos na barra do
+                vestido, etc.</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.5.</span></b><span >A Parceira Proprietária
+                declara ter plena ciência de que a Parceira Locadora poderá realizar reservas
+                para clientes para locações futuras do Objeto e, ainda, que apesar da reserva,
+                a locação poderá não se efetivar. Neste caso, não será devido o repasse de
+                qualquer quantia à Parceira Proprietária. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.6.</span></b><span >A reserva do Objeto não
+                dependerá de autorização e tampouco será comunicada a Parceira Proprietária, a
+                qual poderá, no entanto, consultar, a qualquer momento, as reservas já
+                efetuadas.</span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.7.</span></b><span >A comunicação entre as partes deve
+                ser
+                realizada por escrito, mediante correspondência com Aviso de Recebimento, ou
+                por qualquer outro meio que comprove, de forma inequívoca, a ciência da outra
+                parte. </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.8.</span></b><span >Se a Parceira Proprietária alterar
+                seu
+                endereço, deverá comunicar à Parceira Locadora previamente, sob pena de
+                presumirem-se válidos todos os comunicados enviados para o endereço constante
+                neste Instrumento. Por sua vez, será considerado válido o endereço da Parceira
+                Locadora constante no Cartão de CNPJ disponível no site da Receita Federal do Brasil.
+            </span></p>
+
+        <p class=numerado><span >&nbsp;</span></p>
+
+        <p class=numerado><b><span >4.9.</span></b><span >Eventual tolerância de uma parte ao
+                descumprimento de cláusulas contratuais pela outra parte não modificam o
+                presente instrumento, podendo a parte tolerante, a qualquer tempo, adotar as
+                devidas providências. </span></p>
+
+        <p ><b><span >&nbsp;</span></b></p>
+
+        <p ><b><span >Cláusula 5ª – Foro. </span></b></p>
+
+        <p ><b><span >&nbsp;</span></b></p>
+
+        <p ><span >Para
+                dirimir quaisquer controvérsias oriundas da presente parceria, as partes elegem
+                a Comarca de Vitória/ES, renunciando a qualquer outro, por mais privilegiado
+                que seja ou venha a ser. </span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p ><span >E, por
+                estarem assim, justas e contratadas, firmam o presente instrumento em 02 (duas)
+                vias de igual teor e forma para um mesmo efeito, após terem-no lido e achado
+                conforme, aceitando-o e outorgando-o, em todos os seus termos, o qual obriga
+                ambas as partes, bem como seus herdeiros e/ou sucessores. </span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <p class=centralizado><span >Vitória (ES), {{ data|date:"j \d\e F \d\e Y"|lower }}</span></p>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <p class=centralizado><b><span >Rayane Veloso Gonçalves</span></b></p>
+
+        <p class=centralizado><b><span >Parceira Locadora</span></b></p>
+
+        <p class=centralizado><b><span >&nbsp;</span></b></p>
+
+        <p class=centralizado><b><span >&nbsp;</span></b></p>
+
+        <p class=centralizado><b><span >________________________________________</span></b></p>
+
+        <p class=centralizado><b><span >Parceira Proprietária</span></b></p>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <table class=assinatura>
+            <tr>
+                <td>
+                    <p ><span >Testemunha 01:</span></p>
+                    <p ><span >&nbsp;</span></p>
+                    <p ><span >________________________________</span></p>
+                    <p ><span >Nome:</span></p>
+                    <p ><span >CPF:</span></p>
+                    <p ><span >&nbsp;</span></p>
+                </td>
+                <td>
+                    <p ><span >Testemunha 02:</span></p>
+                    <p ><span >&nbsp;</span></p>
+                    <p ><span >________________________________</span></p>
+                    <p ><span >Nome:</span></p>
+                    <p ><span >CPF:</span></p>
+                    <p ><span >&nbsp;</span></p>
+                </td>
+            </tr>
+        </table>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <p class=centralizado><span >&nbsp;</span></p>
+
+        <p ><span >&nbsp;</span></p>
+
+    </div>
+
+</body>
+
+</html>

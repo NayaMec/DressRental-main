@@ -1,0 +1,109 @@
+@page {
+    size: A4 portrait;
+    margin: 2.35cm 0.0cm 1.8cm 0.0cm
+}
+
+p {
+    margin-top: 0cm;
+    margin-right: 0cm;
+    margin-left: 0cm;
+    margin-bottom: 0cm;
+    margin-bottom: .0001pt;
+    text-align: justify;
+    /*line-height: 115%;*/
+}
+
+span {
+    font-size: 12.0pt;
+    /*line-height: 115%;*/
+    font-family: "Times New Roman", serif;
+}
+
+.centralizado {
+    text-align: center;
+}
+
+.justificado {
+    text-align: justify;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.numerado,
+.lista {
+    margin-bottom: 0cm;
+    text-align: justify;
+    /*line-height: 115%;*/
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.lista span {
+    display: block;
+    margin-left: 55px;
+}
+
+.lista span.numero {
+    display: block;
+    float: left;
+    width: 35px;
+    text-align: right;
+    margin-left: 0px;
+}
+
+.numerado>span {
+    /*margin-left: 8px;*/
+}
+
+.numerado>b {
+    /*display: block;
+    float: left;
+    margin-left: -25px;*/
+}
+
+.valores {
+    border-collapse: collapse;
+    border: none;
+}
+
+.valores th {
+    border: solid black 1.0pt;
+    padding: 0cm 5.4pt 0cm 5.4pt;
+    height: 15pt;
+    font-weight: normal;
+}
+
+.valores td {
+    border: solid black 1.0pt;
+    border-top: none;
+    padding: 0cm 5.4pt 0cm 5.4pt;
+    height: 18.45pt;
+}
+
+.itens {
+    border-collapse: collapse;
+    border: none;
+    width: 100%;
+}
+
+.itens th {
+    border: inset black 1.0pt;
+    background: #E6E6E6;
+    padding: 3.0pt 3.0pt 3.0pt 3.0pt;
+    height: 16.0pt;
+}
+
+.itens td {
+    border: inset black 1.0pt;
+    padding: 3.0pt 3.0pt 3.0pt 3.0pt;
+    height: 12.0pt;
+}
+
+.assinatura td {
+    padding: 0cm 40pt 0cm 8pt;
+    height: 70pt;
+}
+
+body>div {
+    margin: 0cm 2cm;
+}

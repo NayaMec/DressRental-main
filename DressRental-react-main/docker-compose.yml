@@ -1,0 +1,36 @@
+services:
+  app:
+    build: ./backend
+    platform: linux/x86_64
+    command: >
+      sh -c "until mysqladmin ping -h db -uroot -ptest_pass --silent;
+      do echo 'Aguardando MySQL...'; sleep 2; done;
+      python manage.py migrate &&
+      python manage.py createcachetable &&
+      python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend/src/:/usr/src/app/
+      - upload-datavolume:/usr/src/app/media
+    ports:
+      - 8000:8000
+    env_file:
+      - .env.dev
+    depends_on: 
+      - db
+  db:
+    image:  mysql:5.6
+    platform: linux/x86_64
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db-datavolume:/var/lib/mysql
+      - ./mysql/testdb:/docker-entrypoint-initdb.d/
+    ports:
+      - 3306:3306
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 'test_pass'
+      MYSQL_DATABASE: 'DressRental'
+
+volumes:
+  db-datavolume:
+  upload-datavolume:

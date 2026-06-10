@@ -1,0 +1,91 @@
+{
+  "name": "dressrental-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@chakra-ui/react": "^2.8.0",
+    "@emotion/core": "^11.0.0",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@hookform/devtools": "^4.2.0",
+    "@hookform/resolvers": "^3.1.1",
+    "@tanstack/react-query": "^4.32.1",
+    "@tanstack/react-query-devtools": "^4.32.1",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/user-event": "^14.4.3",
+    "axios": "^1.4.0",
+    "date-fns": "^2.30.0",
+    "dotenv": "^16.4.5",
+    "framer-motion": "^10.15.0",
+    "lodash-es": "^4.17.21",
+    "qs": "^6.11.2",
+    "react": "^18.2.0",
+    "react-date-picker": "^10.5.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-hook-form": "^7.45.2",
+    "react-icons": "^4.10.1",
+    "react-imask": "^6.2.2",
+    "react-masonry-css": "^1.0.16",
+    "react-router-dom": "^6.14.2",
+    "react-scripts": "^5.0.1",
+    "react-select": "^5.7.4",
+    "text-mask-addons": "^3.8.0",
+    "yup": "^1.2.0"
+  },
+  "scripts": {
+    "start": "cross-env DANGEROUSLY_DISABLE_HOST_CHECK=true nyc react-scripts -r @cypress/instrument-cra start",
+    "analyze": "source-map-explorer 'build/static/js/*.js'",
+    "build": "cross-env GENERATE_SOURCEMAP=true react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "lint": "eslint ./src",
+    "e2e": "playwright test"
+  },
+  "proxy": "http://localhost:8000",
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@cypress/instrument-cra": "^1.4.0",
+    "@istanbuljs/nyc-config-typescript": "^1.0.0",
+    "@playwright/test": "^1.43.1",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "babel-plugin-istanbul": "^6.1.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^7.11.0",
+    "eslint-plugin-react": "^7.26.1",
+    "eslint-plugin-react-hooks": "^4.2.0",
+    "http-proxy-middleware": "^2.0.1",
+    "nyc": "^18.0.0",
+    "playwright": "^1.43.1",
+    "playwright-test-coverage": "^1.2.12"
+  },
+  "nyc": {
+    "extends": "./nyc-config.js",
+    "reporter": [
+      "cobertura",
+      "lcov"
+    ],
+    "all": true,
+    "include": [
+      "**/*.tsx",
+      "**/*.ts"
+    ]
+  }
+}

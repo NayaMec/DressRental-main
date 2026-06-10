@@ -1,0 +1,24 @@
+Contrato Aluguel Teste
+{{ aluguel.cliente.nome }}
+{{ aluguel.cliente.cpf|default:"______________" }}
+{{ aluguel.cliente.rg|default:"______________" }}
+{{ aluguel.cliente.logradouro|default:"_____________________________" }}
+{{ aluguel.cliente.bairro|default:"_______________" }}
+{{ aluguel.cliente.cidade|default:"_______________" }}
+{{ aluguel.cliente.uf|default:"____" }}
+{{ aluguel.cliente.telefone|default:"______________" }}
+{{ nacionalidade }}
+{{ estado_civil }}
+{{ data|date:"j \d\e F \d\e Y"|lower }}
+{% for aluguel_item in aluguel.aluguel_itens.all %}
+{{ aluguel_item.item.referencia }}
+{{ aluguel_item.item.descricao|default:"" }}
+{{ aluguel_item.valor_negociado }}
+{{ aluguel_item.item.valor_caucao }}
+{{ aluguel_item.aluguel_item_lavanderia.valor|default:"-" }}
+{% endfor %}
+{{ aluguel.total_sem_lavanderia }}
+{{ aluguel.total_caucao }}
+{{ aluguel.total_lavanderia }}
+{{ aluguel.data_retirada|date:"d/m/Y" }}
+{{ aluguel.data_devolucao|date:"d/m/Y" }}

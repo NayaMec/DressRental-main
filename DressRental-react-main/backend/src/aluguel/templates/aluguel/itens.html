@@ -1,0 +1,52 @@
+<table class=itens>
+    <tr>
+        <th style="width:50pt">
+            <p><b><span>Código</span></b></p>
+        </th>
+        <th>
+            <p><b><span>Descrição*</span></b></p>
+        </th>
+        <th style="width:70pt">
+            <p class=centralizado><b><span>Valor de Locação (R$)</span></b></p>
+        </th>
+        <th style="width:70pt">
+            <p class=centralizado><b><span>Valor da Caução (R$)</span></b></p>
+        </th>
+        <th style="width:80pt">
+            <p class=centralizado><b><span>Taxa de Limpeza (R$)</span></b></p>
+        </th>
+    </tr>
+    {% for item in aluguel.aluguel_itens.all %}
+    <tr>
+        <td>
+            <p><span>{{ item.item.referencia }}</span></p>
+        </td>
+        <td>
+            <p><span>{{ item.item.descricao|default:"" }}</span></p>
+        </td>
+        <td>
+            <p class=centralizado><span>{{ item.valor_negociado }}</span></p>
+        </td>
+        <td>
+            <p class=centralizado><span>{{ item.item.valor_caucao }}</span></p>
+        </td>
+        <td>
+            <p class=centralizado><span>{{ item.valor_lavanderia|default:"-" }}</span></p>
+        </td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td colspan="2">
+            <p><b><span>Total:</span></b></p>
+        </td>
+        <td>
+            <p class=centralizado><span>{{ aluguel.total_sem_lavanderia }}</span></p>
+        </td>
+        <td>
+            <p class=centralizado><span>{{ aluguel.total_caucao }}</span></p>
+        </td>
+        <td>
+            <p class=centralizado><span>{{ aluguel.total_lavanderia }}</span></p>
+        </td>
+    </tr>
+</table>

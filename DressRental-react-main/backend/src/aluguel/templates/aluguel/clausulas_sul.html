@@ -1,0 +1,228 @@
+<p><span>&nbsp;</span></p>
+
+<p><span>As Partes acima descritas firmam o presente Contrato de Locação, que se rege pelas cláusulas
+                seguintes.</span></p>
+
+<p><span>&nbsp;</span></p>
+
+<p><b><span>Cláusula 1ª – Objeto.</span></b></p>
+
+<p><span>&nbsp;</span></p>
+
+<p class=numerado>
+        <b><span>1.1. </span></b>
+        <span>É objeto do presente contrato a locação dos seguintes trajes e acessórios (doravante denominados
+                Objeto):</span>
+</p>
+
+<p><span>&nbsp;</span></p>
+
+{% include 'aluguel/itens.html' %}
+
+<p><span>&nbsp;</span></p>
+
+<p class=numerado>
+        <b><span>1.2. </span></b>
+        <span>A Locadora disponibilizará a retirada do Objeto e estará disponível para a respectiva devolução,
+                de segunda a sexta-feira, das 12h às 19h. <b>Caso não seja possível, a locatária se responsabiliza em
+                        arcar com o custo do envio do objeto locado por transportadora ou motoboy, nas datas descritas
+                        no presente contrato, se responsabilizando pelo cumprimento do prazo de devolução.</b></span>
+</p>
+
+<p><span>&nbsp;</span></p>
+
+<p class=numerado>
+        <b><span>1.3. </span></b>
+        <span>A locação terá início em
+                {{ aluguel.data_retirada|date:"d/m/Y" }} e término em {{ aluguel.data_devolucao|date:"d/m/Y" }}
+                às {{ hora_termino|default:"13h" }}, devendo, nesta data, ser efetuada a devolução do
+                Objeto{{ hora_devolucao }}.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p><b><span>Cláusula 2ª - Valores (reserva e locação).</span></b></p>
+
+<p class=numerado>
+        <b><span>2.1 </span></b>
+        <span>Pela reserva antecipada do objeto, a Locatária deverá efetuar o pagamento de 50% do valor total do aluguel
+                e assinar o presente Contrato.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado>
+        <b><span>2.2 </span></b>
+        <span>O valor pago pela reserva antecipada não será devolvido à Locatária sob nenhuma hipótese (inclusive em
+                caso de desistência da locação), com exceção da hipótese prevista na Cláusula 4.4.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>2.3 </span></b>
+        <span>A presente locação será remunerada pela quantia total descrita na Cláusula 1.1, equivalente a
+                {{ aluguel.duracao|default:"__" }} dias e será paga em dinheiro, cartão de crédito ou outra forma
+                ajustada previamente
+                entre as partes.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>2.4 </span></b>
+        <span>O Objeto deverá ser devolvido até o último dia da locação previsto na Cláusula 1.3. Se houver atraso
+                (inclusive de apenas um dia), será cobrada novamente a quantia equivalente ao valor total da locação até
+                o limite da quantidade de dias locados (Cláusula 2.3). Se o atraso alcançar a quantidade de dias
+                prevista na Cláusula 2.3, será novamente aplicado o disposto nesta Cláusula, com a cobrança de
+                sucessivas locações até o limite do valor da caução do Objeto.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>2.5 </span></b>
+        <span>Alcançado o valor da caução do Objeto, fica a Locatária obrigada a efetuar o pagamento correspondente
+                ao valor do objeto, acrescido de uma locação, podendo a Locadora utilizar a caução prestada ou a exigir
+                o pagamento do valor de outra forma que entender cabível.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+
+<p><b><span>Cláusula 3ª – Regras para locação.</span></b></p>
+
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>3.1 </span></b>
+        <span>A Locadora entregará o Objeto devidamente limpo e em bom estado de conservação. Entretanto, como se trata
+                de produtos previamente usados e delicados, a Locatária declara ter plena ciência que o Objeto poderá
+                apresentar desgastes do uso natural.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>3.1.1 </span></b>
+        <span><b>É obrigatória a prova do Objeto por parte da Locatária no ato da retirada do vestido, e verificação das
+                        condições da peça e dos ajustes feitos, não sendo aceitas reclamações posteriores depois que o
+                        Objeto é retirado do atelier DressRental. Caso a Locatária não retire pessoalmente o Objeto, a
+                        mesma assume o risco por eventuais erros no ajuste.</b></span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>3.2 </span></b>
+        <span>No ato de retirada do objeto, a Locatária deverá assinar a Nota Promissória no valor da caução
+                correspondente ao valor do Objeto ou prestar garantia em outra forma exigida por esta.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>3.3 </span></b>
+        <span>A caução serve como garantia à obrigação contratual de devolução do Objeto na data acordada e em perfeitas
+                condições, tal como entregue à Locatária. Caso tais obrigações sejam devidamente cumpridas, a Nota
+                Promissória da caução será rasgada e anulada quando da devolução do Objeto.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+
+<p class=numerado><b><span>3.4 </span></b>
+        <span>A Locatária se torna responsável pelos Objetos locados a partir da sua retirada na sede da empresa ou no
+                ato do recebimento por via postal, até a devolução do objeto na sede da Locadora.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+
+<p class=numerado><b><span>3.4.1 </span></b>
+        <span>A partir da retirada dos objetos, a Locatária se torna responsável por qualquer dano ou extravio dos
+                objetos locados, qualquer que seja a causa, isto é, incluindo-se, mas não se limitando, a furto, roubo,
+                desaparecimento, fogo ou manchas.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+
+<p class=numerado><b><span>3.4.2 </span></b>
+        <span>A Locadora não se responsabiliza por danos nos Objetos de caráter fortuito ou ocorridos durante o manuseio
+                pela Locatária fora da sede da Locadora, tais como, mas não se limitando a: quebra de zíper, rompimento
+                de costuras ou ajustes feitos no vestido.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+
+<p class=numerado><b><span>3.5 </span></b>
+        <span>Em caso de dano irreparável, extravio ou perda do Objeto, a Locatária será responsável pelo pagamento do
+                valor da caução, podendo a Locadora utilizá-la ou exigir o pagamento do valor de outra forma que
+                entender cabível. Neste caso, ainda permanecerá a obrigação da Locatária de efetuar o pagamento devido
+                pela locação.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+
+<p class=numerado><b><span>3.6 </span></b>
+        <span>Caso haja qualquer dano reparável no Objeto, o reparo deverá ser feito pela Locadora ou pelos
+                profissionais indicados por esta, às custas da Locatária. Neste caso, a devolução da caução à Locatária
+                fica condicionada ao pagamento prévio das despesas para reparo e, em caso de inadimplemento, a caução
+                poderá ser utilizada para quitação.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p><b><span>Cláusula 4ª – Disposições gerais.</span></b></p>
+
+<p class=numerado><b><span>4.1 </span></b>
+        <span>Quando da devolução do Objeto via correios, a Locatária deverá realizar a contratação de seguro no valor
+                equivalente a caução. Se o Objeto não for devidamente entregue à Locadora, aquela será responsável pelo
+                pagamento da caução.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>4.2 </span></b>
+        <span>No ato de retirada do Objeto, a Locatária deverá conferir o seu estado e recusar a locação se o Objeto
+                estiver danificado. Se for constatado qualquer defeito que não impeça a locação, as partes deverão
+                expressamente descrevê-lo por escrito.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>4.3 </span></b>
+        <span>Se o Objeto for entregue à Locatária via correios, caso seja constatado qualquer defeito, essa deverá
+                enviar, no mesmo dia do recebimento, foto comprobatória à Locadora, sob pena de ser responsabilizada
+                pelo defeito.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>4.4 </span></b>
+        <span>Após a retirada pessoal do Objeto ou a partir do dia seguinte após o recebimento via correios, a Locatária
+                não poderá alegar qualquer defeito no Objeto para cancelamento da locação e tampouco poderá alegar
+                qualquer defeito que não tenha sido expressamente descrito, conforme cláusulas anteriores.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>4.5 </span></b>
+        <span>Será cobrada uma taxa extra para a limpeza das peças, conforme descrito na Cláusula 1.1. Assim, a
+                Locatária compromete-se a não realizar qualquer limpeza ou lavagem das peças.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p class=numerado><b><span>4.6 </span></b>
+        <span>A Locatária declara ter lido e aceitado integralmente o presente Contrato, tendo ciência de todas as
+                condições nele previstas.</span>
+</p>
+<p><span>&nbsp;</span></p>
+
+<p><b><span>Cláusula 5ª – Foro. </span></b><span>Para dirimir quaisquer controvérsias oriundas do presente Contrato, as
+                partes elegem a Comarca de {{local}},
+                renunciando a qualquer outro, por mais privilegiado que seja ou venha a ser.</span></p>
+<p><span>&nbsp;</span></p>
+<p><span>Por estarem assim, justos e contratados, firmam o presente Contrato, em duas vias de igual teor, juntamente com
+                2 (duas) testemunhas.</span></p>
+<p><span>&nbsp;</span></p>
+
+
+<p class=centralizado><span>{{local}}, {{ data|date:"j \d\e F \d\e Y"|lower }}</span></p>
+
+<p class=centralizado><span>&nbsp;</span></p>
+
+<p class=centralizado><span>&nbsp;</span></p>
+
+<p class=centralizado><span>________________________________________</span></p>
+
+<p class=centralizado><b><span>Locadora</span></b></p>
+
+<p class=centralizado><span>&nbsp;</span></p>
+
+<p class=centralizado><span>&nbsp;</span></p>
+
+<p class=centralizado><span>________________________________________</span></p>
+
+<p class=centralizado><b><span>Locatária</span></b></p>
+
+<p class=centralizado><span>&nbsp;</span></p>
+
+<p class=centralizado><span>&nbsp;</span></p>

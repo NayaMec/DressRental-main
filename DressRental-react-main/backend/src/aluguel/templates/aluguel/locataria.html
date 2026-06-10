@@ -1,0 +1,9 @@
+<b><span>Locatária: {{ aluguel.cliente.nome }}</span></b>
+<span>, {{ nacionalidade }}, {{ estado_civil }},
+    inscrita no CPF sob o n. {{ aluguel.cliente.cpf|default:"______________" }}
+    e no RG sob o n. {{ aluguel.cliente.rg|default:"______________" }},
+    residente e domiciliada na {{ aluguel.cliente.logradouro|default:"_____________________________" }},
+    {{ aluguel.cliente.bairro|default:"_______________" }},
+    {{ aluguel.cliente.cidade|default:"_______________"}},
+    {{ aluguel.cliente.uf|default:"____" }},
+    telefone {{ aluguel.cliente.telefone|default:"______________"}}.</span>

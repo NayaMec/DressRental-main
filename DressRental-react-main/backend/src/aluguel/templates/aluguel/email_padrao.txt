@@ -1,0 +1,10 @@
+Prezada Anunciante,
+
+Informamos que seu vestido foi alugado com sucesso! Seu valor percentual do aluguel já está disponível para coleta. Informações sobre o aluguel:
+
+  - Data de Retirada: {{ instance.aluguel.data_retirada|date:"d/m/Y" }}
+  - Data do Evento: {{ instance.aluguel.data_evento|date:"d/m/Y" }}
+  - Data de Devolução: {{ instance.aluguel.data_devolucao|date:"d/m/Y" }}
+  - Valor Previsto a Receber: R$ {{ instance.valor_previsto_anunciante }}
+  
+(Você está recebendo essa mensagem automática pois está cadastrada como Anunciante no Sistema DressRental)

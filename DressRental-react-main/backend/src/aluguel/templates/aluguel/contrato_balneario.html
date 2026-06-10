@@ -1,0 +1,30 @@
+<html>
+
+<head>
+    <meta http-equiv=Content-Type content="text/html; charset=utf-8">
+    <style>
+        {% include 'aluguel/style.css' %}
+    </style>
+</head>
+
+<body>
+    <div>
+        <p><b><span>Parceira Locadora: MCBC VESTUÁRIO E ACESSÓRIOS VENDA E ALUGUEL LTDA</span></b><span>,
+                pessoa jurídica de direito privado, inscrita no CNPJ sob o n. 30.811.549/0001-27, localizada na Avenida
+                Alvin Bauer 150, Centro, Balneário Camboriú-SC, CEP: 88330-640, e-mail curitiba@DressRental.com,
+                telefones: (47) 3065-0447/(47) 99251-4777.</span></p>
+
+        <p><b><span>&nbsp;</span></b></p>
+
+        <p>
+            {% include 'aluguel/locataria.html' %}
+        </p>
+
+        {% include 'aluguel/clausulas_sul.html' with local="Balneário Camboriú – SC" hora_termino="19h" hora_devolucao=" das 12h às 19h" %}
+        {% include 'aluguel/nota_promissoria.html' with nome_empresa="MCBC VESTUÁRIO E ACESSÓRIOS VENDA E ALUGUEL LTDA" cnpj_empresa="30.811.549/0001-27" local_empresa="Balneário Camboriú" %}
+
+    </div>
+
+</body>
+
+</html>

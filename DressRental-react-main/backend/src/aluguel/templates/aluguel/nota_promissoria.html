@@ -1,0 +1,32 @@
+<p style="page-break-before: always;">
+<table style="border: solid black 1pt;">
+    <tr>
+        <td><span><b>NOTA PROMISSÓRIA</b> Nº #{{ aluguel.id }}#</span></td>
+        <td><span></span><b>R$</b> {{ aluguel.total_caucao }}</span></td>
+        <td><span><b>Vencimento</b> {{ data|date:"j \d\e F \d\e Y"|lower }}</span></td>
+    </tr>
+    <tr><td colspan="3">
+            <p class=centralizado><span>&nbsp;</span></p>
+            <p class=justificado>
+                <span>No dia <b>{{ data|dia_extenso|upper }} de {{ data|mes_extenso|upper }} de {{ data|ano_extenso|upper }}</b>
+                    pagaremos por esta única via de <b>NOTA PROMISSÓRIA</b> a <b>{{ nome_empresa|upper }}</b> CNPJ <b>{{ cnpj_empresa }}</b>
+                    ou á sua ordem a quantia de <b>{{ aluguel.total_caucao|moeda_extenso|upper }}</b> em moeda corrente desse país
+                </span>
+            </p>
+            <p class=justificado><span>&nbsp;</span></p>
+            <p class=justificado><span>Local de Pagamento: <b>{{ local_empresa }}</b></span></p>
+            <p class=justificado><span>&nbsp;</span></p>
+            <p class=justificado><span>Nome Emitente: <b>{{ aluguel.cliente.nome|upper }}</b></span></p>
+            <p class=justificado><span>&nbsp;</span></p>
+            <p class=justificado><span>CPF <b>{{ aluguel.cliente.cpf|default:"______________" }}</b>
+                Endereço <b>{{ aluguel.cliente.logradouro|default:"_____________________________"|upper}},
+                {{ aluguel.cliente.bairro|default:"_______________"|upper }},
+                {{ aluguel.cliente.cidade|default:"_______________"|upper }},
+                {{ aluguel.cliente.uf|default:"____"|upper }}</b></span></p>
+            <p class=justificado><span>&nbsp;</span></p>
+            <p class=centralizado><span>___________________________________________________________</span></p>
+            <p class=centralizado><span>Assinatura Emitente</span></p>
+        </td>
+    </tr>
+</table>
+
