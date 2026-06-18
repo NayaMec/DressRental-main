@@ -71,6 +71,7 @@ class ItemFilterSet(df.FilterSet):
     #tamanho = TamanhoValuesFilter(field_name='tamanho', lookup_expr='eq',
     #                              label='Tamanho', empty_label="Todos", null_label="Em branco")
     tamanho = df.ChoiceFilter(choices=TAMANHOS, label='Tamanho', empty_label="Todos")
+    cor = df.CharFilter(field_name='cor', lookup_expr='iexact', label='Cor')
     valor_limite = df.NumberFilter(field_name='valor_aluguel', #choices=VALORES,
                                    lookup_expr='lte',
                                    label='Valor', #empty_label="Todos",
@@ -80,7 +81,7 @@ class ItemFilterSet(df.FilterSet):
 
     class Meta:
         model = Item
-        fields = ['tamanho', 'tipo']
+        fields = ['tamanho', 'tipo', 'cor']
 
     def filter_tipo(self, queryset, name, value):
         if value == 'VESTIDO_LONGO':
@@ -123,11 +124,13 @@ class ItemSearchFilter(filters.SearchFilter):
         ])
 
         marca_condition = Q(marca__icontains=" ".join(search_terms))
+        cor_condition = Q(cor__icontains=" ".join(search_terms))
 
         condition = referencia_condition | descricao_condition
 
         if tipo != 'ACESSORIO':
             condition |= marca_condition
+        condition |= cor_condition
 
         queryset = queryset.filter(condition)
         return queryset
@@ -140,7 +143,7 @@ class ItemFilterBackend(df.DjangoFilterBackend):
             tipo = request.query_params.get('tipo', '')
 
             if tipo == 'INATIVOS':
-                return queryset.filter(ativo=0)
+                return queryset.filter(ativo=0).order_by('cor', '-id')
             else:
-                return queryset.filter(ativo=1)
+                return queryset.filter(ativo=1).order_by('cor', '-id')
         return queryset # pragma: no cover

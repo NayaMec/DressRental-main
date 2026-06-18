@@ -71,6 +71,7 @@ class ItemSerializer(serializers.ModelSerializer):
             'anunciante_nome',
             'tamanho',
             'marca',
+            'cor',
             'tipo_item',
             'ativo',
             'descricao',

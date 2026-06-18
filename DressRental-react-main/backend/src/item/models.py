@@ -74,7 +74,8 @@ class ItemBase(models.Model):
     # Field name made lowercase.
     marca = models.CharField(
         db_column='MARCA', max_length=255, blank=True, null=True)
-
+    cor = models.CharField(
+        db_column='COR', max_length=255, blank=True, null=True)
     objects = AutoIdManager()
 
     class Meta:

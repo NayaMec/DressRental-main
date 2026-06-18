@@ -1,6 +1,7 @@
 import { useQuery } from 'customHooks';
 
 import { useGet } from 'customHooks/api';
+import { itemColorFilterOptions } from 'utils/itemColors';
 
 export const QueryKeys = {
   OPTIONS_ANUNCIANTES: 'options/anunciantes',
@@ -11,6 +12,7 @@ export const QueryKeys = {
   OPTIONS_EMPRESAS: 'options/empresas',
   OPTIONS_TIPOS_ITEM: 'options/tipos_item',
   OPTIONS_TAMANHOS_ITEM: 'options/tamanhos_item',
+  OPTIONS_CORES_ITEM: 'options/cores_item',
   OPTIONS_VALORES_LIMITE_ITEM: 'options/valores_limite_item',
   OPTIONS_STATUS_ALUGUEL: 'options/status_aluguel',
   OPTIONS_STATUS_LAVANDERIA: 'options/status_lavanderia'
@@ -110,6 +112,20 @@ export const useGetOptionsTamanhosItem = (condition = true) => {
     );
   return useQuery({
     queryKey: [QueryKeys.OPTIONS_TAMANHOS_ITEM],
+    queryFn:getOptions,
+    enabled: Boolean(condition)
+  });
+};
+
+export const useGetOptionsCoresItem = (condition = true) => {
+  const getOptions = () =>
+    new Promise(resolve =>
+      resolve({
+        data: itemColorFilterOptions
+      })
+    );
+  return useQuery({
+    queryKey: [QueryKeys.OPTIONS_CORES_ITEM],
     queryFn:getOptions,
     enabled: Boolean(condition)
   });

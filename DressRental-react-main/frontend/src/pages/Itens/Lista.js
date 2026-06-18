@@ -25,10 +25,12 @@ import { FaSearch, FaPlus, FaInfoCircle } from 'react-icons/fa';
 import { stringify } from 'qs';
 import get from 'lodash/get';
 import find from 'lodash/find';
+import groupBy from 'lodash/groupBy';
 
 import {
   useGetOptionsTiposItem,
   useGetOptionsTamanhosItem,
+  useGetOptionsCoresItem,
   useGetOptionsValoresLimiteItem
 } from 'actions/options';
 import { useGetItens, useGetItensTotal } from 'actions/itens';
@@ -36,11 +38,13 @@ import { useGetItens, useGetItensTotal } from 'actions/itens';
 import { DisplayText, MasonryItem, Paginator } from 'components/ui';
 import { Select, InputDate } from 'components/form';
 import { useSearchParams, useDocumentTitle } from 'customHooks';
+import { findItemColorOption, formatItemColorOption } from 'utils/itemColors';
 
 const initialFiltros = {
   page: 1,
   tipo: '',
   tamanho: '',
+  cor: '',
   valor_limite: '',
   data: ''
 };
@@ -77,6 +81,7 @@ const ItensTotal = () => {
 const Filtros = ({ value, onChange, ...rest }) => {
   const { data: tipos, status: statusTipos } = useGetOptionsTiposItem();
   const { data: tamanhos, status: statusTamanho } = useGetOptionsTamanhosItem();
+  const { data: cores, status: statusCores } = useGetOptionsCoresItem();
   const { data: valoresLimite, status: statusValoresLimite } =
     useGetOptionsValoresLimiteItem();
   const [termoPesquisa, setTermoPesquisa] = React.useState(value.search || '');
@@ -87,6 +92,7 @@ const Filtros = ({ value, onChange, ...rest }) => {
 
   const isLoadingTipos = statusTipos === 'loading';
   const isLoadingTamanhos = statusTamanho === 'loading';
+  const isLoadingCores = statusCores === 'loading';
   const isLoadingValoresLimite = statusValoresLimite === 'loading';
 
   return (
@@ -95,8 +101,8 @@ const Filtros = ({ value, onChange, ...rest }) => {
       templateColumns={[
         '100%',
         '100%',
-        '40px repeat(3, 115px) 165px 1fr',
-        '40px repeat(5, 1fr)'
+        '40px repeat(4, 115px) 165px 1fr',
+        '40px repeat(6, 1fr)'
       ]}
       {...rest}
     >
@@ -110,6 +116,19 @@ const Filtros = ({ value, onChange, ...rest }) => {
         options={!isLoadingTipos && tipos.data}
         onChange={tipo => {
           onChange({ tipo: tipo.value });
+        }}
+        isClearable={false}
+      />
+      <Select
+        size="sm"
+        value={
+          !isLoadingCores && find(cores.data, cor => cor.value === value.cor)
+        }
+        isLoading={isLoadingCores}
+        options={!isLoadingCores && cores.data}
+        formatOptionLabel={formatItemColorOption}
+        onChange={cor => {
+          onChange({ cor: cor.value });
         }}
         isClearable={false}
       />
@@ -194,6 +213,7 @@ const MasonryItens = ({ filtros, onPaginate }) => {
   }
 
   const { results } = clientes.data;
+  const groupedResults = groupBy(results, item => item.cor || 'Sem cor');
 
   if (results.length === 0) {
     return <DisplayText>Nenhuma informação disponível</DisplayText>;
@@ -201,24 +221,46 @@ const MasonryItens = ({ filtros, onPaginate }) => {
 
   return (
     <Stack spacing={4}>
-      <SimpleGrid columns={4} spacing={10}>
-      {results.map(item => (
-          <MasonryItem
-            key={item.id}
-            as={RouterLink}
-            to={`/itens/${item.id}`}
-            p={2}
-            h={"300px"}
-          >
-            <Image
-              htmlWidth={item.size.width}
-              htmlHeight={item.size.height}
-              ignoreFallback
-              src={item.url_thumbnail}
-              objectFit='contain'
-            />
-          </MasonryItem>))}
-      </SimpleGrid>
+      {Object.entries(groupedResults).map(([cor, itens]) => {
+        const colorOption = findItemColorOption(cor);
+
+        return (
+          <Stack key={cor} spacing={3}>
+            <Flex align="center">
+              {colorOption && (
+                <Box
+                  w="14px"
+                  h="14px"
+                  mr={2}
+                  rounded="full"
+                  bg={colorOption.color}
+                  border="1px solid"
+                  borderColor={colorOption.borderColor || 'gray.300'}
+                />
+              )}
+              <Badge px={2} py={1}>{cor}</Badge>
+            </Flex>
+            <SimpleGrid columns={4} spacing={10}>
+              {itens.map(item => (
+                <MasonryItem
+                  key={item.id}
+                  as={RouterLink}
+                  to={`/itens/${item.id}`}
+                  p={2}
+                  h={"300px"}
+                >
+                  <Image
+                    htmlWidth={item.size.width}
+                    htmlHeight={item.size.height}
+                    ignoreFallback
+                    src={item.url_thumbnail}
+                    objectFit='contain'
+                  />
+                </MasonryItem>))}
+            </SimpleGrid>
+          </Stack>
+        );
+      })}
       {/* 
       <Masonry>
         {results.map(item => (
@@ -256,7 +298,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   React.useEffect(() => {

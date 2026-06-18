@@ -22,6 +22,11 @@ import {
 import { DisplayText } from 'components/ui';
 import { useDocumentTitle } from 'customHooks';
 import {
+  findItemColorOption,
+  formatItemColorOption,
+  itemColorOptions
+} from 'utils/itemColors';
+import {
   prepareInputValues,
   prepareInputDateValue,
   prepareInputCurrencyValue,
@@ -35,6 +40,7 @@ const defaultValues = {
   referencia: '',
   tamanho: '',
   marca: '',
+  cor: '',
   caracteristicas: '',
   url: null,
   anunciante: null,
@@ -107,6 +113,7 @@ const Formulario = () => {
       item.data.valor_caucao
     );
     _inputValues.data_entrada = prepareInputDateValue(item.data.data_entrada);
+    _inputValues.cor = findItemColorOption(item.data.cor);
   }
 
   const inicialData = !isEditing ? defaultValues : _inputValues;
@@ -124,6 +131,9 @@ const Formulario = () => {
 
     if (!isEmpty(outputValues.anunciante)) {
       outputValues.anunciante = outputValues.anunciante.value;
+    }
+    if (!isEmpty(outputValues.cor)) {
+      outputValues.cor = outputValues.cor.value;
     }
 
     outputValues.data_entrada =
@@ -186,6 +196,14 @@ const Formulario = () => {
             />
             <FormControlInput label="Tamanho" name="tamanho" width={100} />
             <FormControlInput label="Marca" name="marca" width={100} />
+            <FormControlSelect
+              label="Cor"
+              name="cor"
+              options={itemColorOptions}
+              formatOptionLabel={formatItemColorOption}
+              selectFirst={false}
+              maxW={180}
+            />
             <FormControlTextarea
               label="Características"
               name="descricao"

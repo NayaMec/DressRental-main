@@ -1,0 +1,71 @@
+services:
+  db:
+    image: mysql:5.6
+    platform: linux/x86_64
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db-datavolume:/var/lib/mysql
+      - ./mysql/testdb:/docker-entrypoint-initdb.d/
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: test_pass
+      MYSQL_DATABASE: DressRental
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-ptest_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: ./backend
+    platform: linux/x86_64
+    user: root
+    command: >
+      sh -c "until mysqladmin ping -h db -uroot -ptest_pass --silent;
+      do echo 'Aguardando MySQL...'; sleep 2; done;
+      mkdir -p /usr/src/app/media/upload/item /usr/src/app/media/item &&
+      chown -R tomcat7:tomcat7 /usr/src/app/media &&
+      chmod -R u+rwX,g+rwX /usr/src/app/media &&
+      python manage.py migrate &&
+      (python manage.py createcachetable || true) &&
+      python manage.py ensuredevadmin &&
+      python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend/src/:/usr/src/app/
+      - upload-datavolume:/usr/src/app/media
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.dev
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    command: npm start
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      BACKEND_URL: http://app:8000
+      CHOKIDAR_USEPOLLING: "true"
+      WDS_SOCKET_PORT: 0
+      BROWSER: none
+    depends_on:
+      - app
+    stdin_open: true
+    tty: true
+
+volumes:
+  db-datavolume:
+  upload-datavolume:
+  frontend-node-modules:
