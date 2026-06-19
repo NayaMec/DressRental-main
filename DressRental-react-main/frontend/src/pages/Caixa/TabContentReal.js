@@ -34,12 +34,22 @@ import {
   CurrencyText
 } from 'components/ui';
 import { useDocumentTitle } from 'customHooks';
+import { useToastList } from 'customHooks';
 
 const TableFluxoTotal = ({ value, filtros, ...rest }) => {
 
-  const [fetch] = useDownloadCaixaRealCSV(filtros);
-  fetch
-  // onClick={()=>fetch()}
+  const toastList = useToastList();
+  const [fetch, { isFetching }] = useDownloadCaixaRealCSV(filtros);
+  const baixarCsv = async () => {
+    try {
+      await fetch();
+    } catch (er) {
+      toastList({
+        status: 'error',
+        messages: er.errors || { all: 'Não foi possível baixar o CSV do caixa.' }
+      });
+    }
+  };
   
   return (
     <Stack {...rest}>
@@ -53,7 +63,9 @@ const TableFluxoTotal = ({ value, filtros, ...rest }) => {
             ml="auto"
           />
           <MenuList minWidth="150px" >
-            <IconMenuItem icon={FaDownload} onClick={() => {}}>Baixar CSV</IconMenuItem>
+            <IconMenuItem icon={FaDownload} onClick={baixarCsv} isDisabled={isFetching}>
+              {isFetching ? 'Baixando CSV...' : 'Baixar CSV'}
+            </IconMenuItem>
           </MenuList>
         </Menu>
       </Flex>

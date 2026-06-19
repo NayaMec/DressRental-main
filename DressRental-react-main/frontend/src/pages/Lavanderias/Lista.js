@@ -23,7 +23,7 @@ import {
   RadioButtonGroup
 } from 'components/ui';
 import { useDocumentTitle, useSearchParams, usePermissao } from 'customHooks';
-import { formatDate } from 'utils/ui';
+import { formatDate, safeText } from 'utils/ui';
 
 const initialFiltros = {
   status: '',
@@ -40,18 +40,18 @@ const TableRowLavanderia = ({ value }) => {
     <TableRow key={id} onClick={() => history(`${id}`)}>
       <TableData>{id}</TableData>
       <TableData>
-        {item_referencia || <DisplayText>nulo</DisplayText>}
+        {safeText(item_referencia)}
       </TableData>
-      <TableData>{empresa_nome || <DisplayText>nulo</DisplayText>}</TableData>
+      <TableData>{safeText(empresa_nome)}</TableData>
       <TableData>
         {data_inicio ? (
           formatDate(data_inicio)
         ) : (
-          <DisplayText>nulo</DisplayText>
+          <DisplayText>Data não informada</DisplayText>
         )}
       </TableData>
       <TableData>
-        {data_fim ? formatDate(data_fim) : <DisplayText>nulo</DisplayText>}
+        {data_fim ? formatDate(data_fim) : <DisplayText>Data não informada</DisplayText>}
       </TableData>
       <TableData>
         <StatusLavanderia value={status} />
@@ -165,13 +165,20 @@ const Filtros = ({ value, onChange, permission, ...rest }) => {
           value={termoPesquisa}
           onChange={e => setTermoPesquisa(e.target.value)}
         />
-        <IconButton type="submit" size="sm" rounded={0} icon={<FaSearch />} />
+        <IconButton
+          type="submit"
+          size="sm"
+          rounded={0}
+          icon={<FaSearch />}
+          aria-label="Pesquisar lavanderias"
+        />
         <IconButton
           as={RouterLink}
           to={`form`}
           size="sm"
           roundedLeft={0}
           icon={<FaPlus />}
+          aria-label="Adicionar lavanderia"
         />
       </Flex>
     </Flex>
@@ -191,7 +198,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   React.useEffect(() => {

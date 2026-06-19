@@ -46,10 +46,15 @@ const TabContentPendente = ({ filtros }) => {
       </TableHead>
       <TableBody>
         <TableRow fontWeight="bold" bg="gray.100">
-          <TableData>—</TableData>
+          <TableData>-</TableData>
           <TableData>Total</TableData>
           <TableData color="red.500">{formatCurrency(total.valor)}</TableData>
         </TableRow>
+        {itens.length === 0 && (
+          <TableRow>
+            <TableData colSpan="3">Nenhuma informação disponível</TableData>
+          </TableRow>
+        )}
         {itens.map(item => (
           <TableRow
             key={item.id}

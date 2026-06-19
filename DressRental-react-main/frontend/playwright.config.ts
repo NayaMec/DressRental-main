@@ -70,8 +70,8 @@ const config: PlaywrightTestConfig = {
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: 'docker-compose -f ../docker-compose.yml up backend',
-      url: 'http://localhost:8000/admin/login/?next=/admin/',
+      command: process.env.PLAYWRIGHT_BACKEND_COMMAND || 'docker compose -f ../docker-compose.yml up app',
+      url: process.env.PLAYWRIGHT_BACKEND_URL || 'http://localhost:8000/admin/login/?next=/admin/',
       timeout: 120 * 1000,
       reuseExistingServer: !process.env.CI,
     },

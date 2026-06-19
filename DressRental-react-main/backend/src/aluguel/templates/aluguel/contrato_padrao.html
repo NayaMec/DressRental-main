@@ -9,9 +9,7 @@
     <div>
         <p class=centralizado>{% include 'aluguel/logo.html' %}</p>
         <p><span>&nbsp;</span></p>
-        <p><b><span>Locadora: DressRental São Paulo – MCSP Locação de Vestuários e Acessórios Ltda.</span></b><span>,
-                pessoa jurídica de direito privado, inscrita no CNPJ sob o n.25.251.429/0001-82 localizada na Av. Nove
-                de Julho, 5742, Jardim Europa, São Paulo, SP, CEP: 01406-200.</span></p>
+        {% include 'aluguel/locadora.html' %}
 
         <p><b><span>&nbsp;</span></b></p>
 
@@ -19,11 +17,11 @@
             {% include 'aluguel/locataria.html' %}
         </p>
 
-        {% include 'aluguel/clausulas_padrao.html' with local="São Paulo - SP" %}
+        {% include 'aluguel/clausulas_padrao.html' with local=contract_company.local %}
 
         {% include 'aluguel/assinatura.html' %}
 
-        {% include 'aluguel/declaracao_retirada.html' with local="SÃO PAULO" %}
+        {% include 'aluguel/declaracao_retirada.html' with local=contract_company.local_upper %}
 
     </div>
 

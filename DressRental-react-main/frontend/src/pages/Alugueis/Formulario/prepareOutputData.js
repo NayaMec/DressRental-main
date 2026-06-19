@@ -45,13 +45,13 @@ export default (data, originalData) => {
     outputData.aluguel_itens.map((aluguelItem) => ({
       //...get(originalData, `aluguel_itens.${index}`),
       item: aluguelItem.item ? aluguelItem.item : null,
-      valor_negociado: prepareOutputCurrencyValue(aluguelItem?.valor_negociado),
+      valor_negociado: prepareOutputCurrencyValue(get(aluguelItem, 'valor_negociado')),
       aluguel_item_lavanderia: {
         //...get(originalData, `aluguel_itens.${index}.aluguel_item_lavanderia`),
         // TODO: optional values
-        id:aluguelItem?.aluguel_item_lavanderia?.id,
+        id: get(aluguelItem, 'aluguel_item_lavanderia.id'),
         valor: prepareOutputCurrencyValue(
-          aluguelItem?.aluguel_item_lavanderia?.valor
+          get(aluguelItem, 'aluguel_item_lavanderia.valor')
         )
       }
     }));
@@ -60,10 +60,10 @@ export default (data, originalData) => {
     outputData.pagamentos_cliente &&
     outputData.pagamentos_cliente.map((pagamentoCliente) => ({
       //...get(originalData, `pagamentos_cliente.${index}`),
-      id: pagamentoCliente?.id,
+      id: get(pagamentoCliente, 'id'),
       tipo: pagamentoCliente.tipo ? pagamentoCliente.tipo : null,
-      valor: prepareOutputCurrencyValue(pagamentoCliente?.valor),
-      data: prepareOutputDateValue(pagamentoCliente?.data)
+      valor: prepareOutputCurrencyValue(get(pagamentoCliente, 'valor')),
+      data: prepareOutputDateValue(get(pagamentoCliente, 'data'))
     }));
 
   return outputData;

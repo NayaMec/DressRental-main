@@ -1,5 +1,6 @@
 import React from 'react';
 import { Tag } from '@chakra-ui/react';
+import { getStatusVariant, safeText } from 'utils/ui';
 
 const StatusColor = {
   ANDAMENTO: 'orange',
@@ -14,7 +15,11 @@ const StatusLabel = {
 };
 
 const StatusLavanderia = ({ value, ...rest }) => {
-  return <Tag colorScheme={StatusColor[value]} {...rest}>{StatusLabel[value] || value}</Tag>;
+  return (
+    <Tag colorScheme={StatusColor[value] || getStatusVariant(value)} {...rest}>
+      {StatusLabel[value] || safeText(value)}
+    </Tag>
+  );
 };
 
 export default StatusLavanderia;

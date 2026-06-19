@@ -7,9 +7,9 @@
 </head>
 <body>
     <div>
-        <p><b><span>Parceira Locadora: MSC Locação de Vestuário e Acessórios Ltda. ME</span></b><span>,
-            pessoa jurídica de direito privado, inscrita no CNPJ sob o n. 23.738.378/0001-92, localizada na Rua
-            Emiliano Perneta, 822, cj701, Cento, Curitiba-PR, CEP: 80420-080, e-mail curitiba@DressRental.com</span></p>
+        <p class=centralizado>{% include 'aluguel/logo.html' %}</p>
+        <p><span>&nbsp;</span></p>
+        {% include 'aluguel/locadora.html' %}
 
         <p><b><span>&nbsp;</span></b></p>
 
@@ -17,8 +17,8 @@
             {% include 'aluguel/locataria.html' %}
         </p>
 
-        {% include 'aluguel/clausulas_sul.html' with local="Curitiba - PR" %}
-        {% include 'aluguel/nota_promissoria.html' with nome_empresa="MSC Locação de Vestuário e Acessórios Ltda. ME" cnpj_empresa="23.738.378/0001-92" local_empresa="Curitiba" %}
+        {% include 'aluguel/clausulas_sul.html' with local=contract_company.local %}
+        {% include 'aluguel/nota_promissoria.html' with nome_empresa=contract_company.razao_social cnpj_empresa=contract_company.cnpj local_empresa=contract_company.cidade %}
 
     </div>
 

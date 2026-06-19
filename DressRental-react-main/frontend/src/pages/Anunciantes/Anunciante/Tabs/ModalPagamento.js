@@ -106,7 +106,7 @@ const ModalBodyContent = () => {
               />
               <IconButton
                 size="sm"
-                aria-label="Sair"
+                aria-label="Remover pagamento"
                 variant="ghost"
                 icon={<FaTimes />}
                 onClick={() => remove(index)}

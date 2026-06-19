@@ -21,7 +21,7 @@ const InputMask = React.forwardRef(
     //defaultValue,
     ...rest
   }, ref) => {
-    const ivalue = value?.toString() || "";
+    const ivalue = value ? value.toString() : "";
     const handleAccept = v => {
       return onChange && onChange(v);
     };

@@ -9,9 +9,7 @@
     <div>
         <p class=centralizado>{% include 'aluguel/logo.html' %}</p>
         <p><span>&nbsp;</span></p>
-        <p><b><span>Locadora: DressRental Campinas – MCCPS Vestuário e Acessórios Ltda.</span></b><span>,
-            pessoa jurídica de direito privado, inscrita no CNPJ sob o n. 44.130.890/0001-21 
-            localizada na Rua Antonio Lapa, 275, Cambuí, Campinas, SP, CEP: 13025-240.</span></p>
+        {% include 'aluguel/locadora.html' %}
         
         <p><b><span>&nbsp;</span></b></p>
 
@@ -19,11 +17,11 @@
             {% include 'aluguel/locataria.html' %}
         </p>
 
-        {% include 'aluguel/clausulas_padrao.html' with local="Campinas - SP" %}
+        {% include 'aluguel/clausulas_padrao.html' with local=contract_company.local %}
 
         {% include 'aluguel/assinatura.html' %}
 
-        {% include 'aluguel/declaracao_retirada.html' with local="CAMPINAS" %}
+        {% include 'aluguel/declaracao_retirada.html' with local=contract_company.local_upper %}
 
     </div>
 

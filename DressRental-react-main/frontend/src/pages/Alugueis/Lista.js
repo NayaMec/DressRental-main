@@ -29,7 +29,7 @@ import {
   RadioButtonGroup
 } from 'components/ui';
 import { useSearchParams, useDocumentTitle } from 'customHooks';
-import { formatDate } from 'utils/ui';
+import { formatDate, safeText } from 'utils/ui';
 
 const initialFiltros = {
   status: '',
@@ -44,9 +44,9 @@ const TableRowAluguel = ({ value }) => {
   return (
     <TableRow key={id} onClick={() => history(`${id}`)}>
       <TableData>{id}</TableData>
-      <TableData>{cliente_nome}</TableData>
-      <TableData>{data_retirada ? formatDate(data_retirada) : ''}</TableData>
-      <TableData>{data_devolucao ? formatDate(data_devolucao) : ''}</TableData>
+      <TableData>{safeText(cliente_nome, 'Sem nome')}</TableData>
+      <TableData>{formatDate(data_retirada)}</TableData>
+      <TableData>{formatDate(data_devolucao)}</TableData>
       <TableData>
         <StatusAluguel value={status} />
       </TableData>
@@ -140,13 +140,20 @@ const Filtros = ({ value, onChange, ...rest }) => {
           value={termoPesquisa}
           onChange={e => setTermoPesquisa(e.target.value)}
         />
-        <IconButton type="submit" size="sm" rounded={0} icon={<FaSearch/>} />
+        <IconButton
+          type="submit"
+          size="sm"
+          rounded={0}
+          icon={<FaSearch/>}
+          aria-label="Pesquisar aluguéis"
+        />
         <IconButton
           as={RouterLink}
           to={`form`}
           size="sm"
           roundedLeft={0}
           icon={<FaPlus/>}
+          aria-label="Criar aluguel"
         />
       </Flex>
     </Flex>
@@ -165,7 +172,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   React.useEffect(() => {

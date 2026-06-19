@@ -19,6 +19,7 @@ import { stringify } from 'qs';
 import { useGetClientes } from 'actions/clientes';
 import { Paginator } from 'components/ui';
 import { useSearchParams, useDocumentTitle } from 'customHooks';
+import { safeText } from 'utils/ui';
 
 const initialFiltros = {
   page: 1
@@ -47,13 +48,13 @@ const Card = ({ value }) => {
     >
       <Image
         src={value.foto_url}
-        alt={value.nome}
+        alt={safeText(value.nome, 'Sem nome')}
         boxSize="100px"
         fallbackSrc="/static/img/pessoa/default.jpg"
       />
       <Stack spacing={1} px={4}>
         <Text color="blue.500" fontWeight="semibold" fontSize="sm">
-          {value.nome}
+          {safeText(value.nome, 'Sem nome')}
         </Text>
         <Text color="gray.400" fontSize="sm">
           Cliente
@@ -111,7 +112,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   React.useEffect(() => {
@@ -142,13 +143,20 @@ const Lista = () => {
             value={termoPesquisa}
             onChange={e => setTermoPesquisa(e.target.value)}
           />
-          <IconButton type="submit" size="sm" rounded={0} icon={<FaSearch/>} />
+          <IconButton
+            type="submit"
+            size="sm"
+            rounded={0}
+            icon={<FaSearch/>}
+            aria-label="Pesquisar clientes"
+          />
           <IconButton
             as={RouterLink}
             to={`form`}
             size="sm"
             roundedLeft={0}
             icon={<FaPlus/>}
+            aria-label="Adicionar cliente"
           />
         </Flex>
       </Flex>

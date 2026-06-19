@@ -57,7 +57,7 @@ const Caixa = () => {
   const isTabPendente = intTabIndex === 3;
   const dataReferencia = setYear(setMonth(new Date(), mes-1), ano)
   const handleTabsChange = tabIndex =>
-    setFiltros(prev => ({ ...prev, tabIndex, vendedora:undefined }));
+    setFiltros(prev => ({ ...prev, tabIndex, vendedora: '' }));
 
   React.useEffect(() => {
     history(`?${stringify(filtros)}`, {replace:true});

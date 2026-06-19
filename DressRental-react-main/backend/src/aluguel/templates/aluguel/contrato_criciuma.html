@@ -9,9 +9,9 @@
 
 <body>
     <div>
-        <p><b><span>Parceira Locadora: MCC VESTUÁRIO E ACESSÓRIOS V E A LTDA</span></b><span>,
-                pessoa jurídica de direito privado, inscrita no CNPJ sob o n. 44.658.443/0001-40, localizada na Rua
-                Afonso Celso, 182, Sala Comercial 18, Centro, Criciúma - SC, CEP: 88802-195</span></p>
+        <p class=centralizado>{% include 'aluguel/logo.html' %}</p>
+        <p><span>&nbsp;</span></p>
+        {% include 'aluguel/locadora.html' %}
 
         <p><b><span>&nbsp;</span></b></p>
 
@@ -19,8 +19,8 @@
             {% include 'aluguel/locataria.html' %}
         </p>
 
-        {% include 'aluguel/clausulas_sul.html' with local="Criciúma – SC" hora_termino="19h" hora_devolucao=" das 12h às 19h" %}
-        {% include 'aluguel/nota_promissoria.html' with nome_empresa="MCC VESTUÁRIO E ACESSÓRIOS V E A LTDA" cnpj_empresa="44.658.443/0001-40" local_empresa="Criciúma" %}
+        {% include 'aluguel/clausulas_sul.html' with local=contract_company.local hora_termino="19h" hora_devolucao=" das 12h às 19h" %}
+        {% include 'aluguel/nota_promissoria.html' with nome_empresa=contract_company.razao_social cnpj_empresa=contract_company.cnpj local_empresa=contract_company.cidade %}
 
     </div>
 

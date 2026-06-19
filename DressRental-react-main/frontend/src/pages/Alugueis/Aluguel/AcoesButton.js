@@ -23,6 +23,7 @@ import { usePostAluguelCancelar, useDeleteAluguel, useDownloadAluguelContrato } 
 import { ConfirmDialog, IconMenuItem } from 'components/ui';
 import { usePermissao, useToastList } from 'customHooks';
 import { prepareOutputCurrencyValue, prepareOutputDateValue } from 'utils/form';
+import { buildContractPayload, validateContractData } from 'utils/ui';
 
 import ModalContrato from './ModalContrato';
 import ModalCancelar from './ModalCancelar';
@@ -62,17 +63,31 @@ const AcoesButton = ({ aluguel }) => {
   const isReservado = status === 'RESERVA';
 
   const criarContratoEAbrir = async values => {
-    //try {
-      const postData = {
-        nacionalidade:values.nacionalidade,
-        data: prepareOutputDateValue(values.data),
-        estado_civil:values.estado_civil?.value,
+    try {
+      const postData = buildContractPayload(values);
+      const validation = validateContractData(postData);
+      if (!validation.isValid) {
+        throw {
+          errors: {
+            all: validation.message
+          }
+        };
       }
       await downloadContrato(postData);
+      toastList({
+        messages: {
+          all: 'Contrato gerado com sucesso.'
+        },
+        status: 'success'
+      });
       onCloseContrato();
-    //} catch (er) {
-    //  toastList({ messages: er.errors, status: 'error' });
-    //}
+    } catch (er) {
+      const messages = er.errors || {
+        all: 'Não foi possível gerar o contrato. Verifique se cliente, item, datas e valores do aluguel estão preenchidos.'
+      };
+      toastList({ messages, status: 'error' });
+      throw { ...er, errors: messages };
+    }
   };
 
   const cancelarAluguel = async values => {

@@ -22,6 +22,11 @@ from mensagem.models import MailMessage
 from common.models import get_configuracoes
 from common.manager import AutoIdManager
 from common.pdfrender import PdfGenerator
+from common.contract_identity import (
+    get_contract_logo,
+    sanitize_contract_template_data,
+    validate_no_legacy_identity,
+)
 from common.enums import (
     UFS,
     STATUS_ALUGUEL,
@@ -111,7 +116,7 @@ class Aluguel(models.Model):  # OK
         return "aluguel/contrato_{0}.html".format(settings.BASE_TEMPLATE)
 
     def get_contrato_path(self):
-        return 'contrato/contrato-aluguel/{0}/contrato-aluguel-{0}.pdf'.format(self.id)
+        return 'contrato/contrato-locacao-dressrental/{0}/contrato-locacao-dressrental-{0}.pdf'.format(self.id)
 
     def has_contrato(self):
         return default_storage.exists(self.get_contrato_path())
@@ -126,16 +131,24 @@ class Aluguel(models.Model):  # OK
 
     def render_contrato(self, data):
         context = {}
-        context.update(data)
+        context.update(sanitize_contract_template_data(data))
         context['aluguel'] = self
-        return render_to_string(self.get_template_contrato(), context)
+        context['contract_logo'] = get_contract_logo()
+        rendered = render_to_string(self.get_template_contrato(), context)
+        validate_no_legacy_identity(rendered)
+        return rendered
 
     def create_contrato(self, data):
         rendered_string = self.render_contrato(data)
+        header_html = render_to_string(
+            'aluguel/header.html',
+            {'contract_logo': get_contract_logo()}
+        )
+        validate_no_legacy_identity(header_html)
         generator = PdfGenerator(
             rendered_string,
             side_margin=0,
-            header_html=render_to_string('aluguel/header.html'))
+            header_html=header_html)
         default_storage.save(
             self.get_contrato_path(),
             ContentFile(generator.render_pdf()))

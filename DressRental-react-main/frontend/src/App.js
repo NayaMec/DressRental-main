@@ -58,7 +58,7 @@ const NavbarButton = React.forwardRef(
       _focus={{ outline: 'none' }}
       {...rest}
     >
-      {leftIcon && <Box as={leftIcon} mr={1} />}
+      {leftIcon && (React.isValidElement(leftIcon) ? <Box mr={1}>{leftIcon}</Box> : <Box as={leftIcon} mr={1} />)}
       {children}
     </Box>
   )
@@ -148,18 +148,18 @@ const MainNavbar = () => {
               <NavbarLink to="/anunciantes">Anunciantes</NavbarLink>
             </ListItem>
             <ListItem>
-              <NavbarLink to="/clientes">Cliente</NavbarLink>
+              <NavbarLink to="/clientes">Clientes</NavbarLink>
             </ListItem>
             {podeVerVendedora && (
               <ListItem>
-                <NavbarLink to="/vendedoras">Vendedora</NavbarLink>
+                <NavbarLink to="/vendedoras">Vendedoras</NavbarLink>
               </ListItem>
             )}
             <ListItem>
-              <NavbarLink to="/itens">Item</NavbarLink>
+              <NavbarLink to="/itens">Itens</NavbarLink>
             </ListItem>
             <ListItem>
-              <NavbarLink to="/aluguel">Aluguel</NavbarLink>
+              <NavbarLink to="/aluguel">Aluguéis</NavbarLink>
             </ListItem>
             <ListItem>
               <NavbarLink to="/lavanderia">Lavanderia</NavbarLink>
@@ -172,29 +172,29 @@ const MainNavbar = () => {
             <>
               <MenuButton
                 as={NavbarButton}
-                lefticon={<FaUser />}
+                leftIcon={<FaUser />}
                 ml="auto"
                 {...(isOpen && { color: '#333' })}
               >
-                {me && me.data.nome}
+                {(me && me.data.nome) || 'Conta'}
               </MenuButton>
               <MenuList>
                 <MenuItem as={RouterLink} to="/anunciantes" display={{ base: "flex", md: "none" }}>
                   Anunciantes
                 </MenuItem>
                 <MenuItem as={RouterLink} to="/clientes" display={{ base: "flex", md: "none" }}>
-                  Cliente
+                  Clientes
                 </MenuItem>
                 {podeVerVendedora && (
                   <MenuItem as={RouterLink} to="/vendedoras" display={{ base: "flex", md: "none" }}>
-                    Vendedora
+                    Vendedoras
                   </MenuItem>
                 )}
                 <MenuItem as={RouterLink} to="/itens" display={{ base: "flex", md: "none" }}>
-                  Item
+                  Itens
                 </MenuItem>
                 <MenuItem as={RouterLink} to="/aluguel" display={{ base: "flex", md: "none" }}>
-                  Aluguel
+                  Aluguéis
                 </MenuItem>
                 <MenuItem as={RouterLink} to="/lavanderia" display={{ base: "flex", md: "none" }}>
                   Lavanderia
@@ -233,7 +233,7 @@ const AppLogged = () => {
     <Router>
       <MainNavbar />
       <MainContent mt="41px" h="calc(100vh - 41px)">
-        <Container maxWidth="6xl">
+        <Container maxWidth="100%" px={[2, 4, 6]} overflowX="hidden">
           <Routes>
             <Route path="/anunciantes/*" element={<Anunciantes />} />
             <Route path="/clientes/*" element={<Clientes />} />

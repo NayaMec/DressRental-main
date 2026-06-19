@@ -11,6 +11,7 @@ import { stringify } from 'qs';
 import { useGetVendedoras } from 'actions/vendedoras';
 import { Paginator } from 'components/ui';
 import { useDocumentTitle, useSearchParams } from 'customHooks';
+import { safeText } from 'utils/ui';
 
 const initialFiltros = {
   page: 1
@@ -39,13 +40,13 @@ const Card = ({ value }) => {
     >
       <Image
         src={value.foto_url}
-        alt={value.nome}
+        alt={safeText(value.nome, 'Sem nome')}
         boxSize="100px"
         fallbackSrc="/static/img/pessoa/default.jpg"
       />
       <Stack spacing={1} px={4}>
         <Text color="blue.500" fontWeight="semibold" fontSize="sm">
-          {value.nome}
+          {safeText(value.nome, 'Sem nome')}
         </Text>
         <Text color="gray.400" fontSize="sm">
           Vendedora
@@ -102,7 +103,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   //React.useEffect(() => {
@@ -121,6 +122,7 @@ const Lista = () => {
           to={`form`}
           size="sm"
           icon={<FaPlus/>}
+          aria-label="Adicionar vendedora"
         />
       </Flex>
       <GridVendedoras

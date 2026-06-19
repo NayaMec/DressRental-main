@@ -9,7 +9,7 @@ const DatePaginator = ({ mes, ano, onPaginate, isDisabled, ...rest }) => {
   return (
     <Stack as={Flex} isInline justify="center" {...rest}>
       <IconButton
-        aria-label="Ir para página anterior"
+        aria-label="Ir para mês anterior"
         variant="outline"
         size="sm"
         isRound
@@ -23,7 +23,7 @@ const DatePaginator = ({ mes, ano, onPaginate, isDisabled, ...rest }) => {
         icon={<FaArrowLeft/>}
       />
       <IconButton
-        aria-label="Ir para página posterior"
+        aria-label="Ir para próximo mês"
         variant="outline"
         size="sm"
         isRound

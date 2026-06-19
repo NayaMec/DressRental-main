@@ -29,7 +29,7 @@ const Paginator = ({ page, hasNext, onPaginate, isFetching, ...rest }) => {
         {page}
       </Flex>
       <IconButton
-        aria-label="Ir para página posterior"
+        aria-label="Ir para próxima página"
         variant="outline"
         size="sm"
         isRound

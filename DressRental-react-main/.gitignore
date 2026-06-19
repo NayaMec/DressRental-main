@@ -104,6 +104,7 @@ venv.bak/
 .mypy_cache/
 
 backend/src/media
+backend/src/output
 **/*.vscode
 .DS_Store
 **/*.nyc_output

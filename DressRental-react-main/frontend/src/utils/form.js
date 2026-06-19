@@ -18,7 +18,7 @@ export const prepareInputPercentValue = value =>
 export const prepareInputDateValue = (value, path) => {
   const _value = path ? get(value, path) : value;
   const data = parseISO(_value);
-  return isValid(data) ? format(data, 'yyy-MM-dd') : '';
+  return isValid(data) ? format(data, 'yyyy-MM-dd') : '';
 };
 
 export const prepareInputBooleanValue = value => {
@@ -51,5 +51,5 @@ export const prepareOutputPercentValue = value =>
 
 export const prepareOutputDateValue = value => {
   const data = parseISO(value);
-  return isValid(data) ? format(data, 'yyy-MM-dd') : null;
+  return isValid(data) ? format(data, 'yyyy-MM-dd') : null;
 };

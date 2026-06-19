@@ -154,7 +154,7 @@ export const useDownloadAluguelContrato = id => {
       setFetching(false);
 
       element.setAttribute('href', url);
-      element.setAttribute('download', `contrato-aluguel-${id}.pdf`);
+      element.setAttribute('download', `contrato-locacao-dressrental-${id}.pdf`);
       element.setAttribute('target', '_blank');
       element.style.display = 'none';
       document.body.appendChild(element);

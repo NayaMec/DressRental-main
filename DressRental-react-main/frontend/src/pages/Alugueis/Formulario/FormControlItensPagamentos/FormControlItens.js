@@ -151,14 +151,14 @@ const FormTableRowItem = ({
             setDraft && setDraft(true);
           }
           setItemValue(selected);
-          if (selected?.valorAluguel) {
-            setValorNegociado(selected?.valorAluguel.replace('.', ','));
+          if (selected && selected.valorAluguel) {
+            setValorNegociado(selected.valorAluguel.replace('.', ','));
           } else {
             setValorNegociado('');
           }
           setSugerirValor(false);
           setValorLavanderia('');
-          if (selected?.valorLavanderia) {
+          if (selected && selected.valorLavanderia) {
             setTemValor(true);
           } else {
             setTemValor(false);
@@ -178,12 +178,12 @@ const FormTableRowItem = ({
         <InputLeftAddon>
           <Checkbox
             isChecked={sugerirValor}
-            isDisabled={!itemValue?.valorLavanderia}
+            isDisabled={!(itemValue && itemValue.valorLavanderia)}
             bg={!sugerirValor && 'white'}
             onChange={(e) => {
               setSugerirValor(e.target.checked);
               if (e.target.checked) {
-                setValorLavanderia(itemValue?.valorLavanderia.replace('.', ','));
+                setValorLavanderia(itemValue && itemValue.valorLavanderia ? itemValue.valorLavanderia.replace('.', ',') : '');
               } else {
                 setValorLavanderia('');
               }
@@ -195,7 +195,7 @@ const FormTableRowItem = ({
           //isInvalid={!valorLavanderia && sugerirValor}
           placeholder={sugerirValor ? 'Valor' : ''}
           isDisabled={!temValor}
-          bg={!itemValue?.valorLavanderia ? 'gray.100' : ''}
+          bg={!(itemValue && itemValue.valorLavanderia) ? 'gray.100' : ''}
           value={valorLavanderia}
           onChange={e => { if (e) { setSugerirValor(true) } else { setSugerirValor(false) } return setValorLavanderia(e) }}
         />
@@ -209,8 +209,8 @@ const FormTableRowItem = ({
           onClick={() => {
             setDraft && setDraft(false)
             onAdd({
-              item: itemValue?.value,
-              item_referencia: itemValue?.label,
+              item: itemValue ? itemValue.value : null,
+              item_referencia: itemValue ? itemValue.label : null,
               valor_negociado: valorNegociado,
               aluguel_item_lavanderia: {
                 valor: valorLavanderia

@@ -39,10 +39,10 @@ const FormTableRowPagamentoReadOnly = ({
   const { formState: { errors }, control } = useFormContext();
 
   const tipoMap = React.useMemo(() => {
-  return tipos?.reduce((acc, curr) => {
+  return (tipos || []).reduce((acc, curr) => {
     acc[curr.value] = curr.label;
     return acc;
-  }, {}) || {};
+  }, {});
   }, [tipos]);
 
   return (
@@ -71,7 +71,7 @@ const FormTableRowPagamentoReadOnly = ({
       />
       <IconButton
         size="sm"
-        aria-label="Sair"
+        aria-label="Remover pagamento"
         variant="ghost"
         icon={<FaTimes/>}
         onClick={() => onRemove(index)}
@@ -131,12 +131,12 @@ const FormTableRowPagamento = ({
         <IconButton
           isDisabled={addDisabled}
           size="sm"
-          aria-label="Adicionar item"
+          aria-label="Adicionar pagamento"
           icon={<FaPlus />}
           onClick={() => {
             setDraft && setDraft(false)
             onAdd({
-              tipo: tipoValue?.value,
+              tipo: tipoValue ? tipoValue.value : null,
               valor: valorValue,
               data: dataValue
             })

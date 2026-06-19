@@ -1,5 +1,6 @@
 # pylint: disable=no-member
 from datetime import datetime
+import re
 from unittest.mock import patch
 from rest_framework.test import APITestCase
 from rest_framework import status
@@ -12,6 +13,7 @@ from freezegun import freeze_time
 
 from common.utils import AutoAPITestCase, ReadAPITestCase, GeneticModelAPITestCase
 from common.factories import ConfiguracaoFactory
+from common.contract_identity import PROHIBITED_CONTRACT_PATTERNS
 
 from lavanderia.models import Lavanderia
 from pagamento.models import PagamentoAnunciante
@@ -449,6 +451,30 @@ class AluguelContratoTestCase(APITestCase):
             05/01/2020
             """.replace(" " * 12, "")
         self.assertEqual(contrato_string, contrato)
+
+
+@override_settings(BASE_TEMPLATE='saopaulo')
+class AluguelContratoPortfolioIdentityTestCase(APITestCase):
+
+    def test_render_contrato_uses_dressrental_portfolio_identity(self):
+        ConfiguracaoFactory.create()
+        instance = AluguelFactory.create()
+
+        contrato_string = instance.render_contrato({
+            "nacionalidade": "brasileira",
+            "estado_civil": "solteira",
+            "data": datetime(2026, 6, 19),
+        })
+
+        self.assertIn('DressRental Locação de Vestidos e Acessórios Ltda.', contrato_string)
+        self.assertIn('12.345.678/0001-99', contrato_string)
+        self.assertIn('Rua Benjamin Colla, 701', contrato_string)
+        self.assertIn('Santo Antônio', contrato_string)
+        self.assertIn('Campos Novos, SC', contrato_string)
+        self.assertNotRegex(contrato_string, r'undefined|null|NaN')
+
+        for pattern in PROHIBITED_CONTRACT_PATTERNS:
+            self.assertIsNone(re.search(pattern, contrato_string, flags=re.IGNORECASE))
 
 
 @override_settings(

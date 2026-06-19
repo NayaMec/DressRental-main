@@ -280,9 +280,7 @@ export const Form = ({
         let message = errors[e]
         if (isObject(message)){
           message = <MessageComponent message={message}/>
-          if (process.env.NODE_ENV === 'development') {
-            message = Object.assign({trim: () => 'Error component'}, message);
-          }
+          message = Object.assign({trim: () => 'Error component'}, message);
         }
         if (e){
           methods.setError(e, {type:'server', message:message})

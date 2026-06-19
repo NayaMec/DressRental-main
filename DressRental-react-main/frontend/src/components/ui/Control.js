@@ -4,6 +4,7 @@ import { Text, Button, Link } from '@chakra-ui/react';
 
 import { FormControl, FormLabel } from '../form';
 import DisplayText from './DisplayText';
+import { safeText } from 'utils/ui';
 
 const InnerLink = ({ to, ...props }) => {
   return (
@@ -43,12 +44,12 @@ export const Control = ({ label, to, children, mb, ...rest }) => {
 };
 
 export const ControlText = ({ children }) => {
-  if (children) return <Text fontSize="sm">{children}</Text>;
+  if (children || children === 0) return <Text fontSize="sm">{children}</Text>;
   return <ControlNull />;
 };
 
 export const ControlNull = () => {
-  return <DisplayText fontSize="sm">nulo</DisplayText>;
+  return <DisplayText fontSize="sm">{safeText(null)}</DisplayText>;
 };
 
 export const ControlLink = ({ children, to, ...rest }) => {
@@ -68,7 +69,7 @@ export const ControlLink = ({ children, to, ...rest }) => {
       width="fit-content"
       {...rest}
     >
-      {children}
+      {safeText(children)}
     </Button>
   );
 };

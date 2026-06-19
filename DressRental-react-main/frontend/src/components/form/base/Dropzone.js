@@ -88,7 +88,7 @@ const Dropzone = React.forwardRef(
         <IconButton
           size="sm"
           colorScheme="green"
-          aria-label="Remover imagem"
+          aria-label="Adicionar imagem"
           icon={<FaPlus/>}
           mt={2}
           onClick={e => {

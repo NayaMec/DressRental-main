@@ -161,7 +161,7 @@ const Formulario = () => {
 
   return (
     <Box p={4}>
-      <Heading size="lg">{isEditing ? item?.data?.referencia : 'Cadastro de Item'}</Heading>
+      <Heading size="lg">{isEditing ? item && item.data && item.data.referencia : 'Cadastro de Item'}</Heading>
       <Form
         onSubmit={onSubmit}
         defaultValues={inicialData}

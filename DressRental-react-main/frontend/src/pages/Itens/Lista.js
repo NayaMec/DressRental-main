@@ -50,7 +50,12 @@ const ItensTotal = () => {
   return (
     <Popover trigger="hover">
       <PopoverTrigger>
-        <IconButton size="sm" rounded={0} icon={<FaInfoCircle />} />
+        <IconButton
+          size="sm"
+          rounded={0}
+          icon={<FaInfoCircle />}
+          aria-label="Ver total de itens ativos"
+        />
       </PopoverTrigger>
       <Portal>
         <PopoverContent zIndex={4} maxW="200px" mx="auto">
@@ -170,13 +175,20 @@ const Filtros = ({ value, onChange, ...rest }) => {
           value={termoPesquisa}
           onChange={e => setTermoPesquisa(e.target.value)}
         />
-        <IconButton type="submit" size="sm" rounded={0} icon={<FaSearch />} />
+        <IconButton
+          type="submit"
+          size="sm"
+          rounded={0}
+          icon={<FaSearch />}
+          aria-label="Pesquisar itens"
+        />
         <IconButton
           as={RouterLink}
           to={`form`}
           size="sm"
           roundedLeft={0}
           icon={<FaPlus />}
+          aria-label="Adicionar item"
         />
       </Flex>
     </Grid>
@@ -256,7 +268,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   React.useEffect(() => {

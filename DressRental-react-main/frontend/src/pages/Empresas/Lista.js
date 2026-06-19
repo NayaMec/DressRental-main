@@ -27,6 +27,7 @@ import {
   TableData
 } from 'components/ui';
 import { useSearchParams, useToastList, useDocumentTitle } from 'customHooks';
+import { safeText } from 'utils/ui';
 
 const initialFiltros = {
   page: 1
@@ -58,7 +59,7 @@ const TableRowEmpresa = ({ value, filtros }) => {
   return (
     <TableRow key={id}>
       <TableData>{id}</TableData>
-      <TableData>{nome || <DisplayText>nulo</DisplayText>}</TableData>
+      <TableData>{safeText(nome)}</TableData>
       <TableData>
         {!is_DressRental && (
           <Flex>
@@ -77,6 +78,7 @@ const TableRowEmpresa = ({ value, filtros }) => {
               size="xs"
               icon={<FaTrash />}
               onClick={onOpenConfirmacaoRemover}
+              aria-label="Remover empresa"
             />
           </Flex>
         )}
@@ -149,7 +151,7 @@ const Lista = () => {
       const filtros = { ...searchParams, ...newFiltros };
       history(`?${stringify(filtros)}`, { replace: true });
     },
-    [setFiltrosState, searchParams]
+    [history, searchParams]
   );
 
   return (
@@ -160,6 +162,7 @@ const Lista = () => {
           to={`add`}
           size="sm"
           icon={<FaPlus />}
+          aria-label="Adicionar empresa"
         />
       </Flex>
       <TableEmpresas

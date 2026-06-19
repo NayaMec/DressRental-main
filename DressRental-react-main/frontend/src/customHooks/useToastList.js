@@ -1,12 +1,13 @@
 import React from 'react';
 import { Text, useToast } from '@chakra-ui/react';
 import isArray from 'lodash/isArray';
+import { shouldRenderAlert } from 'utils/ui';
 
 const useToastList = () => {
   const toast = useToast();
 
   return ({ messages = {}, ...rest }) => {
-    console.log(messages);
+    if (!shouldRenderAlert(messages)) return;
     if (isArray(messages)) {
       toast({ description: messages.join(", "), isClosable: true, ...rest });
       return;
