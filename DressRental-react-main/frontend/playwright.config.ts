@@ -12,6 +12,8 @@ export const timeouts = {
   testTimeout: 60_000,
 }
 
+const shouldStartWebServer = process.env.PLAYWRIGHT_SKIP_WEBSERVER !== '1'
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -62,20 +64,22 @@ const config: PlaywrightTestConfig = {
       dependencies: ['setup'],
     },
   ],
-  webServer: [
-    {
-      command: 'yarn start',
-      port: 3000,
-      timeout: 120 * 1000,
-      reuseExistingServer: !process.env.CI,
-    },
-    {
-      command: 'docker-compose -f ../docker-compose.yml up backend',
-      url: 'http://localhost:8000/admin/login/?next=/admin/',
-      timeout: 120 * 1000,
-      reuseExistingServer: !process.env.CI,
-    },
-  ]
+  webServer: shouldStartWebServer
+    ? [
+        {
+          command: 'yarn start',
+          port: 3000,
+          timeout: 120 * 1000,
+          reuseExistingServer: !process.env.CI,
+        },
+        {
+          command: 'docker compose -f ../docker-compose.full.yml up -d db app',
+          url: 'http://localhost:8000/admin/login/?next=/admin/',
+          timeout: 120 * 1000,
+          reuseExistingServer: !process.env.CI,
+        },
+      ]
+    : undefined
 }
 
 export default config

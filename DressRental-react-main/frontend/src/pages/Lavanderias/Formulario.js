@@ -58,7 +58,7 @@ const Formulario = () => {
     usePutLavanderia(id);
 
   const isEditing = Boolean(id);
-  useDocumentTitle(isEditing ? `Editar Lavanderia ${id}` : 'Nova Lavanderia');
+  useDocumentTitle(isEditing ?`Editar Lavanderia ${id}` : 'Nova Lavanderia');
   const isSubmitting = statusCriar === 'loading' || statusEditar === 'loading';
   const isLoadingLavanderia = statusLavanderia === 'loading';
   const isLoadingItens = statusItens === 'loading';
@@ -66,7 +66,7 @@ const Formulario = () => {
   const isLoadingEmpresas = statusEmpresas === 'loading';
 
   const optionsItens = itens
-    ? itens.data.map(item => ({
+    ?itens.data.map(item => ({
       value: item.id,
       label: item.referencia,
       thumbnail: item.url_thumbnail,
@@ -76,7 +76,7 @@ const Formulario = () => {
     : [];
   const optionsStatus = status && status.data;
   const optionsEmpresas = empresas
-    ? empresas.data.map(({ id, nome }) => ({
+    ?empresas.data.map(({ id, nome }) => ({
       value: id,
       label: nome
     }))
@@ -86,29 +86,29 @@ const Formulario = () => {
 
     const outputValues = prepareOutputValues(data);
 
-    outputValues.item = outputValues.item ? outputValues.item.value : null;
+    outputValues.item = outputValues.item ?outputValues.item.value : null;
 
     outputValues.status = outputValues.status
-      ? outputValues.status.value
+      ?outputValues.status.value
       : null;
 
     outputValues.empresa = outputValues.empresa
-      ? outputValues.empresa.value
+      ?outputValues.empresa.value
       : null;
 
     outputValues.data_inicio = outputValues.data_inicio
-      ? prepareOutputDateValue(outputValues.data_inicio)
+      ?prepareOutputDateValue(outputValues.data_inicio)
       : null;
 
     outputValues.data_fim = outputValues.data_fim
-      ? prepareOutputDateValue(outputValues.data_fim)
+      ?prepareOutputDateValue(outputValues.data_fim)
       : null;
 
     outputValues.valor = outputValues.valor
-      ? prepareOutputCurrencyValue(outputValues.valor)
+      ?prepareOutputCurrencyValue(outputValues.valor)
       : null;
 
-    const criarEditar = isEditing ? editarLavanderia : criarLavanderia;
+    const criarEditar = isEditing ?editarLavanderia : criarLavanderia;
 
     const { data: newData } = await criarEditar(outputValues);
 
@@ -117,7 +117,7 @@ const Formulario = () => {
 
   if (isEditing && (isLoadingLavanderia || isLoadingItens || isLoadingEmpresas || isLoadingStatus)) return <DisplayText>Carregando...</DisplayText>;
 
-  const inputValues = prepareInputValues(lavanderia ? {
+  const inputValues = prepareInputValues(lavanderia ?{
     item: find(optionsItens, ['value', lavanderia.data.item]),
     status: find(optionsStatus, ['value', lavanderia.data.status]),
     empresa: find(optionsEmpresas, ['value', lavanderia.data.empresa]),
@@ -130,7 +130,7 @@ const Formulario = () => {
   return (
     <Box p={4}>
       <Heading size="lg">
-        {isEditing ? `Lavanderia ${id}` : 'Cadastro de Lavanderia'}
+        {isEditing ?`Lavanderia ${id}` : 'Cadastro de Lavanderia'}
       </Heading>
       <Form onSubmit={onSubmit} validationSchema={validationSchema} defaultValues={inputValues}>
         <FormFieldset>

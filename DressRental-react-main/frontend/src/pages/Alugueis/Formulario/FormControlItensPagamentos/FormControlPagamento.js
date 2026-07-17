@@ -32,7 +32,7 @@ const FormTableRowPagamentoReadOnly = ({
   index,
   onRemove,
   tipos,
-  //isLoadingTipos,
+  isLoadingTipos, // eslint-disable-line no-unused-vars
   //defaultValueTipo,
   ...rest
 }) => {
@@ -46,7 +46,7 @@ const FormTableRowPagamentoReadOnly = ({
   }, [tipos]);
 
   return (
-    <FormTableRow pl={2} {...rest} bg={!isEmpty(get(errors, `${name}.${index}`)) ? 'orange.100' : ''}>
+    <FormTableRow pl={2} {...rest} bg={!isEmpty(get(errors, `${name}.${index}`)) ?'orange.100' : ''}>
       <Box display="flex" alignItems="center">
         <Controller
           name={`${name}.${index}.tipo`}
@@ -127,7 +127,7 @@ const FormTableRowPagamento = ({
         placeholder="Data"
       />
       
-      <Tooltip label={addDisabled ? "Selecione um tipo, valor e data" : ""}>
+      <Tooltip label={addDisabled ?"Selecione um tipo, valor e data" : ""}>
         <IconButton
           isDisabled={addDisabled}
           size="sm"
@@ -154,17 +154,17 @@ const FormControlPagamento = ({ name, aluguel, total, mb, mr, setDraft }) => {
   const { control } = useFormContext();
   const { fields, append, remove } = useFieldArray({ control, name });
 
-  const optionsTipos = tipos ? tipos.data : [];
+  const optionsTipos = tipos ?tipos.data : [];
 
   return (
     <FormControl
       mb={mb}
       mr={mr}
-      gridTemplateColumns={['1fr', '1fr', '200px 600px']}
+      gridTemplateColumns={['minmax(0, 1fr)', 'minmax(0, 1fr)', 'minmax(160px, 220px) minmax(0, 1fr)']}
       alignItems="start"
     >
       <FormLabel>Pagamento</FormLabel>
-      <Box>
+      <Box overflowX="auto" w="100%" minW={0} maxW="100%">
         <FormTableRow pl={2} py={2} pt={0}>
           <FormTableCell>Tipo</FormTableCell>
           <FormTableCell>Valor</FormTableCell>
@@ -190,7 +190,7 @@ const FormControlPagamento = ({ name, aluguel, total, mb, mr, setDraft }) => {
             );
           })}
           <FormTableRowPagamento
-            isLoadingItens={statusTipos === 'loading'}
+            isLoadingTipos={statusTipos === 'loading'}
             tipos={optionsTipos}
             onAdd={(item) => append(item)}
             setDraft={setDraft}

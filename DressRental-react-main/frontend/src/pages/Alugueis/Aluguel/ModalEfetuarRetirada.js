@@ -77,7 +77,7 @@ const ModalBodyForm = ({ totalPagamentosCliente, valorAluguel }) => {
       <Stack>
         <FormTableRow p={2}>
           <FormTableCell>Valor Reserva</FormTableCell>
-          {/* TODO: Esse valor é sempre 0? */}
+          {/* TODO: Esse valor é sempre 0?*/}
           <FormTableCell>{formatCurrency(0)}</FormTableCell>
         </FormTableRow>
         {fields.map((field, index) => {
@@ -161,7 +161,7 @@ const ModalEfetuarRetirada = ({
   const onSubmit = async data => {
     //try {
       const pagamentos_cliente = data.pagamentos_cliente.map(pagamento => ({
-        tipo: pagamento.tipo ? pagamento.tipo.value : null,
+        tipo: pagamento.tipo ?pagamento.tipo.value : null,
         valor: prepareOutputCurrencyValue(pagamento.valor),
         data: prepareOutputDateValue(pagamento.data)
       }));

@@ -44,14 +44,14 @@ const TableRowLavanderia = ({ value }) => {
       </TableData>
       <TableData>{empresa_nome || <DisplayText>nulo</DisplayText>}</TableData>
       <TableData>
-        {data_inicio ? (
+        {data_inicio ?(
           formatDate(data_inicio)
         ) : (
           <DisplayText>nulo</DisplayText>
         )}
       </TableData>
       <TableData>
-        {data_fim ? formatDate(data_fim) : <DisplayText>nulo</DisplayText>}
+        {data_fim ?formatDate(data_fim) : <DisplayText>nulo</DisplayText>}
       </TableData>
       <TableData>
         <StatusLavanderia value={status} />
@@ -108,7 +108,7 @@ const TableLavanderias = ({ filtros, onPaginate }) => {
 
 const Filtros = ({ value, onChange, permission, ...rest }) => {
   const { data: statusLavanderia } = useGetOptionsStatusLavanderia();
-  const [termoPesquisa, setTermoPesquisa] = React.useState(value.search);
+  const [termoPesquisa, setTermoPesquisa] = React.useState(value.search || '');
 
   React.useEffect(() => {
     setTermoPesquisa(value.search || '');
@@ -162,15 +162,16 @@ const Filtros = ({ value, onChange, permission, ...rest }) => {
           size="sm"
           placeholder="Pesquisar"
           roundedRight={0}
-          value={termoPesquisa}
+          value={termoPesquisa || ''}
           onChange={e => setTermoPesquisa(e.target.value)}
         />
-        <IconButton type="submit" size="sm" rounded={0} icon={<FaSearch />} />
+        <IconButton type="submit" size="sm" rounded={0} aria-label="Pesquisar lavanderia" icon={<FaSearch />} />
         <IconButton
           as={RouterLink}
           to={`form`}
           size="sm"
           roundedLeft={0}
+          aria-label="Adicionar lavanderia"
           icon={<FaPlus />}
         />
       </Flex>

@@ -7,7 +7,7 @@ const useSearchParams = (initialSearchParams = {}) => {
   const location = useLocation();
   return React.useMemo(() => {
     const searchParams = parse(location.search, { ignoreQueryPrefix: true });
-    return isEmpty(searchParams) ? initialSearchParams : searchParams;
+    return isEmpty(searchParams) ?initialSearchParams : searchParams;
   }, [initialSearchParams, location.search]);
 };
 

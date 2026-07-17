@@ -45,7 +45,7 @@ const IconText = ({ icon, to, children, ...rest }) => {
   return (
     <Flex align="center" {...rest}>
       <Box as={icon} mr={1} />
-      {to ? (
+      {to ?(
         <Link color="blue.500" target="_blank" href={to}>
           {children}
         </Link>
@@ -59,7 +59,7 @@ const IconText = ({ icon, to, children, ...rest }) => {
 const Vendedora = () => {
   const { id } = useParams();
   const { data: vendedora, status, error } = useGetVendedora(id);
-  useDocumentTitle(status === 'success' ? vendedora.data.nome:'Vendedora');
+  useDocumentTitle(status === 'success' ?vendedora.data.nome:'Vendedora');
 
   if (status === 'loading') return <DisplayText>Carregando...</DisplayText>;
 

@@ -36,16 +36,16 @@ const TableRowPagamento = ({ item }) => {
       <TableRow key={id}>
         <TableData>{item_referencia}</TableData>
         <TableData>
-          {aluguel_data_evento ? formatDate(aluguel_data_evento) : ''}
+          {aluguel_data_evento ?formatDate(aluguel_data_evento) : ''}
         </TableData>
         <TableData>
           {valor_previsto_cliente
-            ? formatCurrency(valor_previsto_cliente)
+            ?formatCurrency(valor_previsto_cliente)
             : '—'}
         </TableData>
         <TableData>
           {total_pagamento_anunciante
-            ? formatCurrency(total_pagamento_anunciante)
+            ?formatCurrency(total_pagamento_anunciante)
             : '—'}
         </TableData>
         <TableData>
@@ -100,7 +100,7 @@ const TabContentPagamentos = ({ id }) => {
           </TableRow>
         </TableHead>
         <TableBodyZebra>
-          {pagamentos.data.results.length === 0 ? (
+          {pagamentos.data.results.length === 0 ?(
             <TableRow>
               <TableData colSpan="5">Nenhuma informação disponível</TableData>
             </TableRow>

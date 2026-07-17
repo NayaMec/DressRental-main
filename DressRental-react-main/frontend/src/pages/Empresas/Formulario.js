@@ -25,11 +25,11 @@ const Formulario = () => {
   const { mutateAsync: editarEmpresa, status: statusEditar } = usePutEmpresa(id);
 
   const isEditing = Boolean(id);
-  useDocumentTitle(isEditing ? 'Editar Empresa de Lavanderia' : 'Nova Empresa de Lavanderia');
+  useDocumentTitle(isEditing ?'Editar Empresa de Lavanderia' : 'Nova Empresa de Lavanderia');
   const isLoadingEmpresa = statusEmpresa === 'loading';
 
   const onSubmit = async data => {
-    const criarEditar = isEditing ? editarEmpresa : criarEmpresa;
+    const criarEditar = isEditing ?editarEmpresa : criarEmpresa;
     await criarEditar(data);
     history(`/lavanderia/empresa`);
   };
@@ -39,7 +39,7 @@ const Formulario = () => {
   return (
     <Box p={4}>
       <Heading size="lg">
-        {isEditing ? 'Editar Empresa' : 'Cadastrar Empresa'}
+        {isEditing ?'Editar Empresa' : 'Cadastrar Empresa'}
       </Heading>
       <Form onSubmit={onSubmit} validationSchema={validationSchema}>
         <FormFieldset>

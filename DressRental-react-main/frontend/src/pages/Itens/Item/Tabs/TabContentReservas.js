@@ -33,18 +33,18 @@ const TableRowReserva = ({ value }) => {
     <TableRow key={id} onClick={() => history(`/aluguel/${aluguel}`)}>
       <TableData>{aluguel_cliente_none}</TableData>
       <TableData>
-        {aluguel_data_retirada ? formatDate(aluguel_data_retirada) : '—'}
+        {aluguel_data_retirada ?formatDate(aluguel_data_retirada) : '—'}
       </TableData>
       <TableData>
-        {aluguel_data_evento ? formatDate(aluguel_data_evento) : '—'}
+        {aluguel_data_evento ?formatDate(aluguel_data_evento) : '—'}
       </TableData>
       <TableData>
-        {aluguel_data_devolucao ? formatDate(aluguel_data_devolucao) : '—'}
+        {aluguel_data_devolucao ?formatDate(aluguel_data_devolucao) : '—'}
       </TableData>
       <TableData>
-        {valor_negociado ? formatCurrency(valor_negociado) : '—'}
+        {valor_negociado ?formatCurrency(valor_negociado) : '—'}
       </TableData>
-      <TableData>{has_lavanderia ? 'Sim' : 'Não'}</TableData>
+      <TableData>{has_lavanderia ?'Sim' : 'Não'}</TableData>
       <TableData />
     </TableRow>
   );
@@ -79,7 +79,7 @@ const TabContentReservas = () => {
           </TableRow>
         </TableHead>
         <TableBodyZebra>
-          {reservas.data.results.length === 0 ? (
+          {reservas.data.results.length === 0 ?(
             <TableRow>
               <TableData colSpan="6">Nenhuma informação disponível</TableData>
             </TableRow>

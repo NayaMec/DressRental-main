@@ -74,7 +74,11 @@ test('Example', async ({ page }) => {
     for (const entry of coverage) {
         const converter = v8toIstanbul('', 0, { source: entry.source! });
         // eslint-disable-next-line no-await-in-loop
-        await converter.load();
+        try {
+            await converter.load();
+        } catch (error) {
+            continue;
+        }
         converter.applyCoverage(entry.functions);
         console.log(JSON.stringify(converter.toIstanbul()));
     }

@@ -144,7 +144,7 @@ const AcoesButton = ({ anunciante }) => {
           <IconMenuItem icon={FaFile} onClick={onOpenContrato}>
             Contrato
           </IconMenuItem>
-          {ativo ? (
+          {ativo ?(
             <IconMenuItem icon={FaWrench} onClick={desativarAnunciante}>
               Desativar
             </IconMenuItem>
@@ -153,7 +153,7 @@ const AcoesButton = ({ anunciante }) => {
               Ativar
             </IconMenuItem>
           )}
-          {is_cliente ? (
+          {is_cliente ?(
             <IconMenuItem icon={FaUser} as={RouterLink} to={`/clientes/${id}`}>
               Cliente
             </IconMenuItem>

@@ -86,7 +86,7 @@ const AcoesButton = ({ cliente }) => {
           <IconMenuItem icon={FaPen} as={RouterLink} to={`form`}>
             Editar
           </IconMenuItem>
-          {is_anunciante ? (
+          {is_anunciante ?(
             <IconMenuItem
               icon={FaUser}
               as={RouterLink}

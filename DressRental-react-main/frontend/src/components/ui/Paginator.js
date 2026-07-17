@@ -12,6 +12,7 @@ const Paginator = ({ page, hasNext, onPaginate, isFetching, ...rest }) => {
         variant="outline"
         size="sm"
         isRound
+        colorScheme="blue"
         onClick={() => onPaginate(Math.max(page - 1, 0))}
         isDisabled={numberPage === 1 || isFetching}
         icon={<FaArrowLeft/>}
@@ -21,10 +22,12 @@ const Paginator = ({ page, hasNext, onPaginate, isFetching, ...rest }) => {
         justify="center"
         variant="outline"
         border="1px"
-        color="gray.400"
-        borderColor="gray.200"
+        color="brand.500"
+        borderColor="brand.100"
+        bg="brand.50"
         borderRadius="full"
         minW={8}
+        fontWeight="700"
       >
         {page}
       </Flex>
@@ -33,7 +36,8 @@ const Paginator = ({ page, hasNext, onPaginate, isFetching, ...rest }) => {
         variant="outline"
         size="sm"
         isRound
-        onClick={() => onPaginate(!hasNext ? numberPage : numberPage + 1)}
+        colorScheme="blue"
+        onClick={() => onPaginate(!hasNext ?numberPage : numberPage + 1)}
         isDisabled={!hasNext || isFetching}
         icon={<FaArrowRight/>}
       />

@@ -54,7 +54,7 @@ const IconText = ({ icon, to, children, ...rest }) => {
   return (
     <Flex align="center" {...rest}>
       <Box as={icon} mr={1} />
-      {to ? (
+      {to ?(
         <Link color="blue.500" target="_blank" href={to}>
           {children}
         </Link>
@@ -68,7 +68,7 @@ const IconText = ({ icon, to, children, ...rest }) => {
 const Anunciante = () => {
   const { id } = useParams();
   const { data: anunciante, status, error } = useGetAnunciante(id);
-  useDocumentTitle(status === 'success' ? anunciante.data.nome : 'Anunciante');
+  useDocumentTitle(status === 'success' ?anunciante.data.nome : 'Anunciante');
   const { isLoading, value } = usePermissao('anunciante.change_anunciante');
 
   if (status === 'loading' || isLoading) return <DisplayText>Carregando...</DisplayText>;

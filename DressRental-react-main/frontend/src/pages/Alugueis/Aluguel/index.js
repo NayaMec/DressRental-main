@@ -89,14 +89,14 @@ const CardAluguel = ({ value, permission}) => {
         </ControlLink>
       </Control>
       <Control label="Contrato">
-        {has_contrato ? (
+        {has_contrato ?(
           <ControlLink onClick={() => {downloadContrato()}}>Visualizar</ControlLink>
         ) : (
           <ControlText>—</ControlText>
         )}
       </Control>
       <Control label="Reserva">
-        {data_reserva ? (
+        {data_reserva ?(
           <ControlText>{formatDate(data_reserva)}</ControlText>
         ) : (
           <ControlNull />
@@ -149,7 +149,7 @@ const CardDatas = ({ value }) => {
       </Heading>
       <Divider w="100%" />
       <Control label="Retirada">
-        {data_retirada ? (
+        {data_retirada ?(
           <ControlText>{formatDate(data_retirada)}</ControlText>
         ) : (
           <ControlNull />
@@ -165,7 +165,7 @@ const CardDatas = ({ value }) => {
         </Stack>
       </Control>
       <Control label="Devolução">
-        {data_devolucao ? (
+        {data_devolucao ?(
           <ControlText>{formatDate(data_devolucao)}</ControlText>
         ) : (
           <ControlNull />

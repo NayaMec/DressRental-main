@@ -32,17 +32,17 @@ const TableRowHistorico = ({ value }) => {
     <TableRow key={id} onClick={() => history(`/aluguel/${aluguel}`)}>
       <TableData>{aluguel_cliente_none}</TableData>
       <TableData>
-        {aluguel_data_devolucao ? formatDate(aluguel_data_devolucao) : ''}
+        {aluguel_data_devolucao ?formatDate(aluguel_data_devolucao) : ''}
       </TableData>
       <TableData>
-        {valor_previsto_cliente ? formatCurrency(valor_previsto_cliente) : '—'}
+        {valor_previsto_cliente ?formatCurrency(valor_previsto_cliente) : '—'}
       </TableData>
       <TableData>
         {total_pagamento_anunciante
-          ? formatCurrency(total_pagamento_anunciante)
+          ?formatCurrency(total_pagamento_anunciante)
           : '—'}
       </TableData>
-      <TableData>{anunciante_paga ? 'Sim' : 'Não'}</TableData>
+      <TableData>{anunciante_paga ?'Sim' : 'Não'}</TableData>
     </TableRow>
   );
 };
@@ -75,7 +75,7 @@ const TabContentHistorico = () => {
           </TableRow>
         </TableHead>
         <TableBodyZebra>
-          {historico.data.results.length === 0 ? (
+          {historico.data.results.length === 0 ?(
             <TableRow>
               <TableData colSpan="5">Nenhuma informação disponível</TableData>
             </TableRow>

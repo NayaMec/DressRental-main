@@ -34,7 +34,7 @@ const ModalVerPagamentos = ({ isOpen, onClose, pagamentos }) => {
 
   const totalPago = pagamentos.reduce((result, pagamento) => {
     const valorNumero = parseFloat(pagamento.valor);
-    return valorNumero ? (result += valorNumero) : result;
+    return valorNumero ?(result += valorNumero) : result;
   }, 0);
 
   return (

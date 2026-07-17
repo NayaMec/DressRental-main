@@ -103,7 +103,7 @@ const Formulario = () => {
   const { mutateAsync: editarVendedora, status: statusEditar } = usePutVendedora(id);
 
   const isEditing = Boolean(id);
-  useDocumentTitle(isEditing ? 'Editar Vendedora' : 'Nova Vendedora')
+  useDocumentTitle(isEditing ?'Editar Vendedora' : 'Nova Vendedora')
   const isLoadingVendedora = statusVendedora === 'loading';
   const isLoadingUfs = statusUfs === 'loading';
 
@@ -131,7 +131,7 @@ const Formulario = () => {
 
   if (isEditing && isLoadingVendedora) return <DisplayText>Carregando...</DisplayText>;
 
-  let defaultValues = prepareInputValues(vendedora ? vendedora.data : {});
+  let defaultValues = prepareInputValues(vendedora ?vendedora.data : {});
 
   if (defaultValues.data_nascimento) {
     defaultValues.data_nascimento = prepareInputDateValue(
@@ -149,7 +149,7 @@ const Formulario = () => {
   return (
     <Box p={4}>
       <Heading size="lg">
-        {isEditing ? 'Vendedora' : 'Cadastro de Vendedora'}
+        {isEditing ?'Vendedora' : 'Cadastro de Vendedora'}
       </Heading>
       <Form
         defaultValues={defaultValues}

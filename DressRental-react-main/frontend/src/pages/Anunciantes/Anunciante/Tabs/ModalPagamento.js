@@ -68,7 +68,7 @@ const ModalBodyContent = () => {
     valores,
     (result, valor) => {
       const valorNumero = parseFloat(prepareOutputCurrencyValue(valor));
-      return valorNumero ? (result += valorNumero) : result;
+      return valorNumero ?(result += valorNumero) : result;
     },
     0
   );
@@ -149,7 +149,7 @@ const ModalPagamento = ({ isOpen, onClose, item, anuncianteId }) => {
 
     const pagamentos_anunciante = data.pagamentos_anunciante.map(
       pagamento => ({
-        tipo: pagamento.tipo ? pagamento.tipo.value : null,
+        tipo: pagamento.tipo ?pagamento.tipo.value : null,
         valor: prepareOutputCurrencyValue(pagamento.valor),
         data: prepareOutputDateValue(pagamento.data)
       })

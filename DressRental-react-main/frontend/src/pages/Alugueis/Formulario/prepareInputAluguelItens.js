@@ -4,7 +4,7 @@ import { prepareInputCurrencyValue } from 'utils/form';
 
 export default itens => {
   return !isEmpty(itens)
-    ? itens.map(item => {
+    ?itens.map(item => {
         const valorItemLavanderia = get(item, 'aluguel_item_lavanderia.valor');
         const idItemLavanderia = get(item, 'aluguel_item_lavanderia.id');
         return {
@@ -15,7 +15,7 @@ export default itens => {
           aluguel_item_lavanderia: {
             id: idItemLavanderia,
             valor: valorItemLavanderia
-              ? prepareInputCurrencyValue(valorItemLavanderia)
+              ?prepareInputCurrencyValue(valorItemLavanderia)
               : ''
           }
         };

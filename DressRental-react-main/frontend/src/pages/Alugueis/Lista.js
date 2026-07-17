@@ -45,8 +45,8 @@ const TableRowAluguel = ({ value }) => {
     <TableRow key={id} onClick={() => history(`${id}`)}>
       <TableData>{id}</TableData>
       <TableData>{cliente_nome}</TableData>
-      <TableData>{data_retirada ? formatDate(data_retirada) : ''}</TableData>
-      <TableData>{data_devolucao ? formatDate(data_devolucao) : ''}</TableData>
+      <TableData>{data_retirada ?formatDate(data_retirada) : ''}</TableData>
+      <TableData>{data_devolucao ?formatDate(data_devolucao) : ''}</TableData>
       <TableData>
         <StatusAluguel value={status} />
       </TableData>
@@ -95,7 +95,7 @@ const TableAlugueis = ({ filtros, onPaginate }) => {
 
 const Filtros = ({ value, onChange, ...rest }) => {
   const { data: statusAluguel } = useGetOptionsStatusAluguel();
-  const [termoPesquisa, setTermoPesquisa] = React.useState(value.search);
+  const [termoPesquisa, setTermoPesquisa] = React.useState(value.search || '');
   
   React.useEffect(() => {
     setTermoPesquisa(value.search || '');
@@ -137,15 +137,16 @@ const Filtros = ({ value, onChange, ...rest }) => {
           size="sm"
           placeholder="Pesquisar"
           roundedRight={0}
-          value={termoPesquisa}
+          value={termoPesquisa || ''}
           onChange={e => setTermoPesquisa(e.target.value)}
         />
-        <IconButton type="submit" size="sm" rounded={0} icon={<FaSearch/>} />
+        <IconButton type="submit" size="sm" rounded={0} aria-label="Pesquisar aluguéis" icon={<FaSearch/>} />
         <IconButton
           as={RouterLink}
           to={`form`}
           size="sm"
           roundedLeft={0}
+          aria-label="Adicionar aluguel"
           icon={<FaPlus/>}
         />
       </Flex>

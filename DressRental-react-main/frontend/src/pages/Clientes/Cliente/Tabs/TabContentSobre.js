@@ -23,8 +23,8 @@ const ControlEndereco = ({ cliente }) => {
       {logradouro && <ControlText>{logradouro}</ControlText>}
       {hasLocalizacao && (
         <ControlText>{`${bairro || ''}${
-          cidade ? `${bairro ? ', ' : ''}${cidade}` : ''
-        }${uf ? `${bairro || cidade ? ' - ' : ''}${uf}` : ''}`}</ControlText>
+          cidade ?`${bairro ?', ' : ''}${cidade}` : ''
+        }${uf ?`${bairro || cidade ?' - ' : ''}${uf}` : ''}`}</ControlText>
       )}
       {cep && <ControlText>{cep}</ControlText>}
     </Stack>
@@ -47,7 +47,7 @@ const TabContentSobre = ({ cliente }) => {
             <ControlEndereco cliente={cliente} />
           </ControlLarger>
           <ControlLarger label="Data Nascimento">
-            {cliente.data_nascimento ? (
+            {cliente.data_nascimento ?(
               <ControlText>{formatDate(cliente.data_nascimento)}</ControlText>
             ) : (
               <ControlNull />
@@ -62,7 +62,7 @@ const TabContentSobre = ({ cliente }) => {
         </FormFieldset>
         <FormFieldset label="Medidas">
           <ControlLarger label="Data">
-            {cliente.data_nascimento ? (
+            {cliente.data_nascimento ?(
               <ControlText>{formatDate(cliente.data_medida)}</ControlText>
             ) : (
               <ControlNull />
@@ -87,7 +87,7 @@ const TabContentSobre = ({ cliente }) => {
             <ControlText>{cliente.altura_salto}</ControlText>
           </ControlLarger>
           <ControlLarger label="Foto/Vídeo de Corpo Inteiro">
-            {cliente.url_corpo_inteiro ? (
+            {cliente.url_corpo_inteiro ?(
               <ControlText><Link isExternal href={cliente.url_corpo_inteiro}><FaExternalLinkAlt /></Link></ControlText>
             ) : (
               <ControlNull />

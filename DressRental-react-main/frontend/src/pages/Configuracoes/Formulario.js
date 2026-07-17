@@ -63,7 +63,7 @@ const Formulario = () => {
 
   if (status === 'loading') return <DisplayText>Carregando...</DisplayText>;
 
-  const inputValues = configuracoes ? {
+  const inputValues = configuracoes ?{
     percentual_reserva: prepareInputPercentValue(configuracoes.data.percentual_reserva),
     percentual_anunciante: prepareInputPercentValue(configuracoes.data.percentual_anunciante),
     percentual_vendedora: prepareInputPercentValue(configuracoes.data.percentual_vendedora),

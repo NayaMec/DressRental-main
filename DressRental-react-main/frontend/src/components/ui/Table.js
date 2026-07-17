@@ -35,7 +35,6 @@ export const Table = ({ children, style, ...rest }) => {
       //display="table"
       //width="100%"
       //border="1px"
-      borderColor="gray.200"
       fontSize="sm"
       style={{
         borderCollapse: 'collapse',
@@ -52,7 +51,7 @@ export const Table = ({ children, style, ...rest }) => {
 
 export const TableHead = ({ children, ...rest }) => {
   return (
-    <Thead fontWeight="bold" {...rest}>
+    <Thead bg="surface.muted" fontWeight="bold" {...rest}>
       {children}
     </Thead>
   );
@@ -81,7 +80,7 @@ export const TableRow = ({ children, onClick, ...rest }) => {
       //role="row"
       onClick={onClick}
       cursor={onClick && 'pointer'}
-      _hover={onClick && { backgroundColor: 'gray.100' }}
+      _hover={onClick && { backgroundColor: 'brand.50' }}
       {...rest}
     >
       {children}
@@ -97,14 +96,13 @@ export const TableHeader = ({ children, ...rest }) => {
       textAlign="left"
       //border="1px"
       borderColor="gray.200"
-      px={2}
-      py={1}
-      fontFamily={''}
-      fontWeight={''}
-      textTransform={''}
-      letterSpacing={''}
-      fontSize={''}
-      color={''}
+      px={3}
+      py={3}
+      fontWeight="700"
+      textTransform="none"
+      letterSpacing="normal"
+      fontSize="xs"
+      color="text.secondary"
       {...rest}
     >
       {children}
@@ -121,8 +119,9 @@ export const TableData = ({ children, ...rest }) => {
       //border="1px"
       borderTop="1px"
       borderColor="gray.200"
-      px={2}
-      py={1}
+      px={3}
+      py={3}
+      color="text.primary"
       {...rest}
     >
       {children}

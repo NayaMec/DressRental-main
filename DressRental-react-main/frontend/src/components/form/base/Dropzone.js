@@ -68,7 +68,7 @@ const Dropzone = React.forwardRef(
       {...rest}
     >
       <input {...getInputProps()}/>
-      {!preview ? (
+      {!preview ?(
         <>
         <Box h="100px"
         w="120px" bg="white"

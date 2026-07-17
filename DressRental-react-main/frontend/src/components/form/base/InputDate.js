@@ -98,7 +98,7 @@ const InputDate = React.forwardRef(
 
         const dateValue = parseISO(value)
 
-        const [date, setDate] = React.useState(isValid(dateValue) ? dateValue : null)
+        const [date, setDate] = React.useState(isValid(dateValue) ?dateValue : null)
 
         const setDateValue = (value) => {
             setDate(value)

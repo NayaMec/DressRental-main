@@ -36,9 +36,9 @@ const CarreganoPermissao = () => <DisplayText>Carregando...</DisplayText>;
 const PermissaoRoute = ({ permissao, children }) => {
   const { isLoading, value } = usePermissao(permissao);
   return (
-      isLoading ? (
+      isLoading ?(
         <CarreganoPermissao />
-      ) : value ? (
+      ) : value ?(
         children
       ) : (
         <PaginaSemPermissao />

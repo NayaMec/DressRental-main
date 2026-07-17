@@ -24,8 +24,8 @@ const TableRowAluguel = ({ value }) => {
 
   return (
     <TableRow key={id} onClick={() => history(`/aluguel/${id}`)}>
-      <TableData>{data_retirada ? formatDate(data_retirada) : ''}</TableData>
-      <TableData>{data_devolucao ? formatDate(data_devolucao) : ''}</TableData>
+      <TableData>{data_retirada ?formatDate(data_retirada) : ''}</TableData>
+      <TableData>{data_devolucao ?formatDate(data_devolucao) : ''}</TableData>
       <TableData>
         {join(
           itens.map(i => i.referencia),
@@ -61,7 +61,7 @@ const TabContentAlugueis = ({ id }) => {
           </TableRow>
         </TableHead>
         <TableBodyZebra>
-          {alugueis.data.results.length === 0 ? (
+          {alugueis.data.results.length === 0 ?(
             <TableRow>
               <TableData colSpan="4">Nenhuma informação disponível</TableData>
             </TableRow>

@@ -17,10 +17,13 @@ import {
   MenuItem,
   MenuDivider,
   Container,
-  HStack
+  HStack,
+  Input,
+  InputGroup,
+  InputLeftElement,
+  Image
 } from '@chakra-ui/react';
-import { FaUser } from 'react-icons/fa';
-import styled from '@emotion/styled';
+import { FaSearch, FaUser } from 'react-icons/fa';
 
 import { useGetMe } from 'actions/me';
 import { useDeleteToken } from 'actions/token';
@@ -52,10 +55,12 @@ const NavbarButton = React.forwardRef(
       alignItems="center"
       cursor="pointer"
       px={4}
-      color="#555"
+      color="text.secondary"
       fontSize="14px"
-      _hover={{ color: '#333', outline: 'none' }}
+      fontWeight="600"
+      _hover={{ color: 'brand.500', outline: 'none' }}
       _focus={{ outline: 'none' }}
+      _focusVisible={{ boxShadow: 'focus' }}
       {...rest}
     >
       {leftIcon && <Box as={leftIcon} mr={1} />}
@@ -72,10 +77,12 @@ const NavbarLink = ({ to, children }) => {
       as={RouterLink}
       to={to}
       height="100%"
-      boxShadow={isActive && 'inset 0 3px 8px rgba(0,0,0,0.125)'}
-      data-active={isActive ? 'true' : undefined}
-      bg={isActive && '#e5e5e5'}
-      _hover={!isActive && { color: '#333' }}
+      borderBottom="2px solid"
+      borderColor={isActive ?'brand.400' : 'transparent'}
+      data-active={isActive ?'true' : undefined}
+      color={isActive ?'brand.500' : 'text.primary'}
+      bg={isActive && 'brand.50'}
+      _hover={!isActive && { color: 'brand.500' }}
     >
       {children}
     </NavbarButton>
@@ -112,13 +119,13 @@ const MainNavbar = () => {
       height="41px"
       direction="row"
       align="center"
-      bg="gray.500"
+      bg="white"
       position="fixed"
       top={0}
       width="100%"
-      backgroundImage="linear-gradient(to bottom,#fff,#f2f2f2)"
-      borderBottom="1px solid #d4d4d4"
-      boxShadow="0 1px 10px rgba(0,0,0,0.1)"
+      borderBottom="1px solid"
+      borderColor="gray.200"
+      boxShadow="0 1px 12px rgba(17, 24, 39, 0.06)"
       zIndex="docked"
       px={4}
     >
@@ -127,7 +134,8 @@ const MainNavbar = () => {
         display="flex"
         align="center"
         height="41px"
-        maxWidth="6xl"
+        maxWidth="1440px"
+        px={{ base: 3, md: 6, xl: 8 }}
       >
         <HStack spacing={0}>
           <Flex pr={4}
@@ -135,12 +143,12 @@ const MainNavbar = () => {
             to="/"
             height="100%"
             align="center"
-            color="#777"
-            textShadow="0 1px 0 #fff"
+            color="brand.400"
             fontSize="lg"
+            fontWeight="800"
             whiteSpace={"nowrap"}
           >
-            DressRental
+            <Image src="/logo.svg" alt="DressRental" h="28px" fallback={<Box>DressRental</Box>} />
           </Flex>
           <List height="100%" display={{ base: "none", md: "flex" }} >
 
@@ -148,18 +156,18 @@ const MainNavbar = () => {
               <NavbarLink to="/anunciantes">Anunciantes</NavbarLink>
             </ListItem>
             <ListItem>
-              <NavbarLink to="/clientes">Cliente</NavbarLink>
+              <NavbarLink to="/clientes">Clientes</NavbarLink>
             </ListItem>
             {podeVerVendedora && (
               <ListItem>
-                <NavbarLink to="/vendedoras">Vendedora</NavbarLink>
+                <NavbarLink to="/vendedoras">Vendedoras</NavbarLink>
               </ListItem>
             )}
             <ListItem>
-              <NavbarLink to="/itens">Item</NavbarLink>
+              <NavbarLink to="/itens">Itens</NavbarLink>
             </ListItem>
             <ListItem>
-              <NavbarLink to="/aluguel">Aluguel</NavbarLink>
+              <NavbarLink to="/aluguel">Aluguéis</NavbarLink>
             </ListItem>
             <ListItem>
               <NavbarLink to="/lavanderia">Lavanderia</NavbarLink>
@@ -167,14 +175,25 @@ const MainNavbar = () => {
 
           </List>
         </HStack>
+        <InputGroup
+          size="sm"
+          maxW="320px"
+          ml="auto"
+          display={{ base: 'none', lg: 'flex' }}
+        >
+          <InputLeftElement pointerEvents="none" color="text.secondary">
+            <FaSearch />
+          </InputLeftElement>
+          <Input rounded="full" placeholder="Buscar..." />
+        </InputGroup>
         <Menu>
           {({ isOpen }) => (
             <>
               <MenuButton
                 as={NavbarButton}
-                lefticon={<FaUser />}
-                ml="auto"
-                {...(isOpen && { color: '#333' })}
+                leftIcon={FaUser}
+                ml={{ base: 'auto', lg: 4 }}
+                {...(isOpen && { color: 'brand.500' })}
               >
                 {me && me.data.nome}
               </MenuButton>
@@ -183,18 +202,18 @@ const MainNavbar = () => {
                   Anunciantes
                 </MenuItem>
                 <MenuItem as={RouterLink} to="/clientes" display={{ base: "flex", md: "none" }}>
-                  Cliente
+                  Clientes
                 </MenuItem>
                 {podeVerVendedora && (
                   <MenuItem as={RouterLink} to="/vendedoras" display={{ base: "flex", md: "none" }}>
-                    Vendedora
+                    Vendedoras
                   </MenuItem>
                 )}
                 <MenuItem as={RouterLink} to="/itens" display={{ base: "flex", md: "none" }}>
-                  Item
+                  Itens
                 </MenuItem>
                 <MenuItem as={RouterLink} to="/aluguel" display={{ base: "flex", md: "none" }}>
-                  Aluguel
+                  Aluguéis
                 </MenuItem>
                 <MenuItem as={RouterLink} to="/lavanderia" display={{ base: "flex", md: "none" }}>
                   Lavanderia
@@ -223,8 +242,6 @@ const MainNavbar = () => {
   );
 };
 
-const MainContent = styled(Box)``;
-
 const AppLogged = () => {
   const { status } = useGetMe();
   const { status:statusp } = useGetPermissoes();
@@ -232,8 +249,8 @@ const AppLogged = () => {
   return (
     <Router>
       <MainNavbar />
-      <MainContent mt="41px" h="calc(100vh - 41px)">
-        <Container maxWidth="6xl">
+      <Box as="main" mt="41px" minH="calc(100vh - 41px)" w="100%">
+        <Container maxWidth="1440px" px={{ base: 3, md: 6, xl: 8 }}>
           <Routes>
             <Route path="/anunciantes/*" element={<Anunciantes />} />
             <Route path="/clientes/*" element={<Clientes />} />
@@ -246,7 +263,7 @@ const AppLogged = () => {
             <Route index element={<Inicio />} />
           </Routes>
         </Container>
-      </MainContent>
+      </Box>
     </Router>
   );
 };
@@ -256,7 +273,7 @@ const App = () => {
 
   return (
     <GlobalContext.Provider value={{ setToken }}>
-      {token ? <AppLogged /> : <ModalLogin />}
+      {token ?<AppLogged /> : <ModalLogin />}
     </GlobalContext.Provider>
   );
 };

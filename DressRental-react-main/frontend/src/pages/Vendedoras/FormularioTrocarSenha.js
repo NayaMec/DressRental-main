@@ -32,7 +32,7 @@ const FormularioTrocarSenha = () => {
   const history = useNavigate();
   useDocumentTitle('Trocar Senha');
   const { data: vendedora, status: statusVendedora } = useGetVendedora(id);
-  let defaultValues = prepareInputValues(vendedora ? vendedora.data : {});
+  let defaultValues = prepareInputValues(vendedora ?vendedora.data : {});
   const user_group = defaultValues['user_group'] || "Vendedora";
   defaultValues['user_group'] = {value: user_group, label: user_group}
 

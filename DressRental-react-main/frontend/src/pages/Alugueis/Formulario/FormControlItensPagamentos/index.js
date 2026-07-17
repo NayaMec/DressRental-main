@@ -45,24 +45,24 @@ const FormControlItensPagamentos = ({ aluguel, setDraftItem, setDraftPagamento, 
   );
 
   // TODO: Corrigir totais quando não há itens/pagamentos
-  const totalPendente = totalItens > 0 ? totalItens - totalPagamento : 0;
+  const totalPendente = totalItens > 0 ?totalItens - totalPagamento : 0;
 
   return (
-    <Stack spacing={4} align="start" {...rest}>
+    <Stack spacing={4} align="stretch" w="100%" minW={0} maxW="100%" {...rest}>
       <FormControlItens
         name="aluguel_itens"
         total={totalItens}
         setDraft={setDraftItem}
         {...{ aluguel }}
       />
-      <Box>
+      <Box w="100%" minW={0} maxW="100%">
       <FormControlPagamento
         name="pagamentos_cliente"
         total={totalPagamento}
         setDraft={setDraftPagamento}
         {...{ aluguel }}
       />
-      <FormControl gridTemplateColumns={['1fr', '1fr', '200px 600px']}>
+      <FormControl gridTemplateColumns={['minmax(0, 1fr)', 'minmax(0, 1fr)', 'minmax(160px, 220px) minmax(0, 1fr)']}>
         <Box />
         <FormTableRow bg="gray.100" px={4} py={2}>
           <FormTableCell fontWeight="normal">Total Pendente</FormTableCell>
@@ -73,7 +73,7 @@ const FormControlItensPagamentos = ({ aluguel, setDraftItem, setDraftPagamento, 
       <FormControlTextarea
         label="Observações"
         name="observacao"
-        maxW={500}
+        maxW="100%"
         rows="3"
         style={{ height: 'auto' }}
       />

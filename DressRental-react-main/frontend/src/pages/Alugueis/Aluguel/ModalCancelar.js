@@ -44,7 +44,7 @@ const FormContent = ({ aluguel }) => {
   const { fields, append, remove } = useFieldArray({ control, name });
   const { data: tipos, status: statusTipos } = useGetTipoPagamentoAnunciante();
 
-  const optionsTipos = tipos ? tipos.data : [];
+  const optionsTipos = tipos ?tipos.data : [];
   const isLoadingTipos = statusTipos === 'loading';
 
   const pagamentosCliente = watch(name);
@@ -138,7 +138,7 @@ const ModalContrato = ({
 
   const inputData = {
     pagamentos_cliente: pagamentos_cliente
-      ? pagamentos_cliente.map(pagamentoCliente => ({
+      ?pagamentos_cliente.map(pagamentoCliente => ({
           id: pagamentoCliente.id,
           // tipo: pagamentoCliente.tipo,
           valor: prepareInputCurrencyValue(pagamentoCliente.valor),

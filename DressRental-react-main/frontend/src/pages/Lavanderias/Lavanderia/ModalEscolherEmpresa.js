@@ -27,7 +27,7 @@ const ModalEscolherEmpresa = ({ isOpen, onClose, onSubmit, isSubmitting }) => {
   const { data: empresas, status: statusEmpresas } = useGetOptionsEmpresas();
 
   const optionsEmpresas = empresas
-    ? empresas.data.map(({ id, nome }) => ({
+    ?empresas.data.map(({ id, nome }) => ({
         value: id,
         label: nome
       }))

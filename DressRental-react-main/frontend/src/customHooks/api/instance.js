@@ -59,7 +59,7 @@ export const treatErrorResponse = error => {
     if (isString(responseData)) {
       errors = {
         all: responseData.trim().startsWith('<')
-          ? 'Erro interno no servidor. Verifique os logs do backend.'
+          ?'Erro interno no servidor. Verifique os logs do backend.'
           : responseData
       };
     } else {
@@ -68,7 +68,7 @@ export const treatErrorResponse = error => {
   }
   return {
     ...error,
-    errors: isEmpty(errors) ? {'all':'Não é possível realizar a operação'} : errors
+    errors: isEmpty(errors) ?{'all':'Não é possível realizar a operação'} : errors
   };
 };
 

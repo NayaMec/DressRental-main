@@ -48,12 +48,12 @@ const FormContent = ({ aluguel, isSubmitting }) => {
   const { data: tipos, status: statusTipos } = useGetStatusLavanderia();
 
   const optionsEmpresas = empresas
-    ? empresas.data.map(({ id, nome }) => ({
+    ?empresas.data.map(({ id, nome }) => ({
       value: id,
       label: nome
     }))
     : [];
-  const optionsTipos = tipos ? tipos.data : [];
+  const optionsTipos = tipos ?tipos.data : [];
 
   const isLoadingEmpresas = statusEmpresas === 'loading';
   const isLoadingTipos = statusTipos === 'loading';
@@ -164,11 +164,11 @@ const FormularioLavanderia = () => {
       id: lavanderias[index].id,
       item: lavanderias[index].item,
       item_referencia: lavanderia.item_referencia,
-      empresa: lavanderia.empresa ? lavanderia.empresa.value : null,
+      empresa: lavanderia.empresa ?lavanderia.empresa.value : null,
       data_inicio: prepareOutputDateValue(lavanderia.data_inicio),
       data_fim: prepareOutputDateValue(lavanderia.data_fim),
       valor: prepareOutputCurrencyValue(lavanderia.valor),
-      status: lavanderia.status ? lavanderia.status.value : null
+      status: lavanderia.status ?lavanderia.status.value : null
     }));
     await editar(outputData);
     history(`/aluguel/${id}`);

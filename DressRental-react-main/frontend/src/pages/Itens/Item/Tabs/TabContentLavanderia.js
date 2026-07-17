@@ -24,9 +24,9 @@ const TableRowLavanderia = ({ value }) => {
   return (
     <TableRow key={id} onClick={() => history(`/lavanderia/${id}`)}>
       <TableData>{id}</TableData>
-      <TableData>{data_inicio ? formatDate(data_inicio) : ''}</TableData>
-      <TableData>{data_fim ? formatDate(data_fim) : ''}</TableData>
-      <TableData>{valor ? formatCurrency(valor) : '—'}</TableData>
+      <TableData>{data_inicio ?formatDate(data_inicio) : ''}</TableData>
+      <TableData>{data_fim ?formatDate(data_fim) : ''}</TableData>
+      <TableData>{valor ?formatCurrency(valor) : '—'}</TableData>
       <TableData>
         <StatusLavanderia value={status} />
       </TableData>
@@ -62,7 +62,7 @@ const TabContentLavanderia = () => {
           </TableRow>
         </TableHead>
         <TableBodyZebra>
-          {lavanderias.data.results.length === 0 ? (
+          {lavanderias.data.results.length === 0 ?(
             <TableRow>
               <TableData colSpan="5">Nenhuma informação disponível</TableData>
             </TableRow>

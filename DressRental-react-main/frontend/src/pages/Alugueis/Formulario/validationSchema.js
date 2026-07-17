@@ -5,13 +5,13 @@ export default yup.object().shape({
     .object()
     //.nullable()
     .required()
-    //.when('id', (id, schema) => (id ? schema : schema.required()))
+    //.when('id', (id, schema) => (id ?schema : schema.required()))
     .label('Cliente'),
   vendedora: yup
     .object()
     //.nullable()
     .required()
-    //.when('id', (id, schema) => (id ? schema : schema.required()))
+    //.when('id', (id, schema) => (id ?schema : schema.required()))
     .label('Vendedora'),
   data_retirada: yup
     .string()

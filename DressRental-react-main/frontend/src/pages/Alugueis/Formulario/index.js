@@ -42,13 +42,13 @@ const Formulario = () => {
 
   const isEditing = Boolean(id);
 
-  useDocumentTitle(isEditing ? `Editar Aluguel ${id}` : 'Nova Reserva');
+  useDocumentTitle(isEditing ?`Editar Aluguel ${id}` : 'Nova Reserva');
 
   const isSubmitting = statusCriar === 'loading' || statusEditar === 'loading';
 
   const onSubmit = async data => {
 
-    const criarEditar = isEditing ? editar : criar;
+    const criarEditar = isEditing ?editar : criar;
 
     const outputData = prepareOutputData(data, aluguel && aluguel.data);
     const { data: newData } = await criarEditar(outputData);
@@ -77,7 +77,7 @@ const Formulario = () => {
   return (
     <Box p={4}>
       <Heading size="lg">
-        {isEditing ? `Aluguel ${id}` : 'Efetua Reserva'}
+        {isEditing ?`Aluguel ${id}` : 'Efetua Reserva'}
       </Heading>
       <Form
         onSubmit={onSubmit}

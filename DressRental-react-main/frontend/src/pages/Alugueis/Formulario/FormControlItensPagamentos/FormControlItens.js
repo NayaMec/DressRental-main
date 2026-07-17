@@ -50,7 +50,7 @@ const FormTableRowItemReadOnly = ({
   } = useFormContext();
 
   return (
-    <FormTableRow pl={2} {...rest} py={1} bg={!isEmpty(get(errors, `${name}.${index}`)) ? 'orange.100' : ''}>
+    <FormTableRow pl={2} {...rest} py={1} bg={!isEmpty(get(errors, `${name}.${index}`)) ?'orange.100' : ''}>
       <Box display="flex" alignItems="center">
         <Controller
           name={`${name}.${index}.item_referencia`}
@@ -84,7 +84,7 @@ const FormTableRowItemReadOnly = ({
       <Controller
         name={`${name}.${index}.aluguel_item_lavanderia.valor`}
         control={control}
-        render={({ field }) => <Text display={'flex'} alignItems={'center'} fontSize="sm">{field.value ? formatCurrency(parseFloat(prepareOutputCurrencyValue(field.value))) : '-'}</Text>}
+        render={({ field }) => <Text display={'flex'} alignItems={'center'} fontSize="sm">{field.value ?formatCurrency(parseFloat(prepareOutputCurrencyValue(field.value))) : '-'}</Text>}
       />
 
       <IconButton
@@ -111,7 +111,7 @@ const FormTableRowItem = ({
   const [valorNegociado, setValorNegociado] = React.useState('');
   const [valorLavanderia, setValorLavanderia] = React.useState('');
 
-  //const lavanderiaDisabled = React.useMemo(() => itemValue ? !itemValue.valorLavanderia : !itemValue, [itemValue]);
+  //const lavanderiaDisabled = React.useMemo(() => itemValue ?!itemValue.valorLavanderia : !itemValue, [itemValue]);
 
   const [sugerirValor, setSugerirValor] = React.useState(false);
   //console.log('sugerirValor', setSugerirValor,temValor)
@@ -123,7 +123,7 @@ const FormTableRowItem = ({
   const optionsItens = React.useMemo(
     () =>
       itens
-        ? itens.data.map(item => ({
+        ?itens.data.map(item => ({
           value: item.id,
           label: item.referencia,
           thumbnail: item.url_thumbnail,
@@ -193,14 +193,14 @@ const FormTableRowItem = ({
         </InputLeftAddon>
         <InputCurrency
           //isInvalid={!valorLavanderia && sugerirValor}
-          placeholder={sugerirValor ? 'Valor' : ''}
+          placeholder={sugerirValor ?'Valor' : ''}
           isDisabled={!temValor}
-          bg={!itemValue?.valorLavanderia ? 'gray.100' : ''}
+          bg={!itemValue?.valorLavanderia ?'gray.100' : ''}
           value={valorLavanderia}
           onChange={e => { if (e) { setSugerirValor(true) } else { setSugerirValor(false) } return setValorLavanderia(e) }}
         />
       </InputGroup>
-      <Tooltip label={addDisabled ? "Selecione um item e valor" : ""}>
+      <Tooltip label={addDisabled ?"Selecione um item e valor" : ""}>
         <IconButton
           isDisabled={addDisabled}
           size="sm"
@@ -238,11 +238,11 @@ const FormControlItens = ({ name, total, mb, mr, setDraft }) => {
     <FormControl
       mb={mb}
       mr={mr}
-      gridTemplateColumns={['1fr', '1fr', '200px 600px']}
+      gridTemplateColumns={['minmax(0, 1fr)', 'minmax(0, 1fr)', 'minmax(160px, 220px) minmax(0, 1fr)']}
       alignItems="start"
     >
       <FormLabel>Itens</FormLabel>
-      <Box>
+      <Box overflowX="auto" w="100%" minW={0} maxW="100%">
         <FormTableRow pl={2} py={2} pt={0}>
           <FormTableCell>Item</FormTableCell>
           <FormTableCell>Aluguel</FormTableCell>

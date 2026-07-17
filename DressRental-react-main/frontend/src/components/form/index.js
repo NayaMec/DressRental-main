@@ -238,7 +238,7 @@ const FormErrors = () => {
       <AlertIcon />
       <AlertDescription color="yellow.700" fontSize="sm">
         {map(errors, (error, key) => {
-          return isArray(error) ? (
+          return isArray(error) ?(
             error.map(innerErrors =>
               map(innerErrors, (innerError, innerErrorKey) => (
                 <Text key={innerErrorKey}>{innerError.message}</Text>
@@ -299,7 +299,7 @@ export const Form = ({
       <Stack
         spacing={4}
         as="form"
-        align="start"
+        align="stretch"
         noValidate
         onSubmit={methods.handleSubmit(handleSubmit)}
         {...rest}
@@ -332,9 +332,12 @@ export const FormControl = ({ children, isInvalid, ...rest }) => {
     <ChakraFormControl
       as={Grid}
       gridGap={[1, 1, 4]}
-      gridTemplateColumns={['1fr', '1fr', '200px 400px']}
+      gridTemplateColumns={['minmax(0, 1fr)', 'minmax(0, 1fr)', 'minmax(160px, 220px) minmax(0, 1fr)']}
       alignItems="center"
       className={isInvalid?'invalid':''}
+      w="100%"
+      minW={0}
+      maxW="100%"
       {...rest}
     >
       {children}
@@ -346,8 +349,9 @@ export const FormGroupButton = ({ children, ...rest }) => {
   return (
     <Grid
       gridGap={[1, 1, 4]}
-      gridTemplateColumns={['1fr', '1fr', '200px 1fr']}
+      gridTemplateColumns={['1fr', '1fr', 'minmax(160px, 220px) minmax(0, 1fr)']}
       alignItems="center"
+      w="100%"
       {...rest}
     >
       {React.Children.toArray(children).map(child =>
@@ -361,10 +365,13 @@ export const FormLabel = ({ children, ...rest }) => {
   return (
     <ChakraFormLabel
       width="100%"
+      minW={0}
+      maxW="100%"
       textAlign={['start', 'start', 'end']}
       fontSize="sm"
       p={0}
       my={0}
+      whiteSpace="normal"
       {...rest}
     >
       {children}
@@ -373,7 +380,17 @@ export const FormLabel = ({ children, ...rest }) => {
 };
 
 export const FormTableRow = props => (
-  <Grid templateColumns="3fr 2fr 165px 32px" gap={1} {...props} />
+  <Grid
+    templateColumns={[
+      'minmax(0, 1fr) minmax(72px, 0.75fr) minmax(72px, 0.75fr) 36px',
+      'minmax(0, 1fr) minmax(96px, 0.75fr) minmax(96px, 0.75fr) 36px',
+      '3fr 2fr 165px 32px'
+    ]}
+    minW={0}
+    maxW="100%"
+    gap={1}
+    {...props}
+  />
 );
 
 export const FormTableCell = props => (
@@ -394,7 +411,7 @@ export const FormControlInput = ({
   return (
     <FormControl mb={mb} mr={mr} isInvalid={!isEmpty(errors[name])}>
       <FormLabel>{label}</FormLabel>
-      {leftAddon || rightAddon ? (
+      {leftAddon || rightAddon ?(
         <FormInputGroup
           name={name}
           aria-label={label}

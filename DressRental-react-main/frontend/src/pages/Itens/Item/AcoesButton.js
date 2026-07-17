@@ -65,7 +65,7 @@ const AcoesButton = ({ data }) => {
           <IconMenuItem icon={FaPen} as={RouterLink} to={`form`}>
             Editar
           </IconMenuItem>
-          {ativo ? (
+          {ativo ?(
             <IconMenuItem icon={FaWrench} onClick={desativarItem}>
               Desativar
             </IconMenuItem>

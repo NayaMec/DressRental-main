@@ -1,168 +1,252 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import {
   Alert,
   AlertIcon,
-  Flex,
-  Stack,
-  Image,
-  Text,
   Box,
+  Button,
   Divider,
-  Grid
+  Grid,
+  HStack,
+  SimpleGrid,
+  Stack,
+  Text
 } from '@chakra-ui/react';
-import styled from '@emotion/styled';
+import { FaCalendarAlt, FaDollarSign, FaEdit, FaInfoCircle, FaPlus, FaTag, FaTshirt } from 'react-icons/fa';
 
-import { useGetItem } from 'actions/itens';
+import { useGetItem, useGetItensReservas } from 'actions/itens';
 import {
+  CategoryBadge,
   DisplayText,
-  Control,
-  ControlText,
-  ControlLink,
-  ControlNull
+  ImageGallery,
+  LoadingSkeleton,
+  MetricCard,
+  PageHeader,
+  SectionCard,
+  StatusBadge
 } from 'components/ui';
 import { useDocumentTitle, usePermissao } from 'customHooks';
-import { formatCurrency, formatDate } from 'utils/ui';
+import { calculateActiveReservations, calculateTotalRevenue, formatCurrency, formatDate } from 'utils/ui';
+import { findItemColorOption } from 'utils/itemColors';
 
 import AcoesButton from './AcoesButton';
 import Tabs from './Tabs';
 
-const Banner = styled(Flex)``;
-
-Banner.defaultProps = {
-  direction: 'row',
-  align: 'start'
-  // padding: 4
+const mapItemImages = item => {
+  const images = [item.url, item.url_thumbnail].filter(Boolean);
+  return [...new Set(images)];
 };
 
-const Fieldset = ({
-  label,
-  children,
-  mb,
-  mr,
-  rightComponent,
-  rightComponentProps
-}) => {
-  const RightComponent = rightComponent;
+const getItemStatus = item => {
+  if (!item.ativo) return 'Inativo';
+  if (item.is_lavanderia) return 'Em andamento';
+  if (item.is_alugado) return 'Reservado';
+  return 'Disponível';
+};
 
-  return (
-    <Box width="100%" as="fieldset" mb={mb} mr={mr}>
-      <Flex>
-        {label && (
-          <Text fontSize="2xl" marginBottom={0} fontWeight="bold">
-            {label}
-          </Text>
-        )}
-        {rightComponent && (
-          <Box ml="auto">
-            <RightComponent {...rightComponentProps} />
-          </Box>
-        )}
-      </Flex>
-      <Divider />
-      <Stack spacing={4} mt={6}>
-        {children}
-      </Stack>
+const getItemCategory = item => {
+  if (item.tipo_item === 'ACESSORIO') return 'Acessório';
+  if (item.tipo_item === 'VESTIDO_CURTO') return 'Vestido curto';
+  return 'Vestido longo';
+};
+
+const InfoRow = ({ label, children }) => (
+  <Grid templateColumns={['1fr', '150px 1fr']} gap={2} alignItems="start">
+    <Text color="text.secondary" fontSize="sm">
+      {label}
+    </Text>
+    <Box color="text.primary" fontWeight="600">
+      {children || '-'}
     </Box>
+  </Grid>
+);
+
+const ColorValue = ({ color }) => {
+  const colorOption = findItemColorOption(color);
+  return (
+    <HStack>
+      {colorOption && (
+        <Box
+          boxSize={3}
+          rounded="full"
+          bg={colorOption.color}
+          border="1px solid"
+          borderColor={colorOption.borderColor || 'gray.300'}
+        />
+      )}
+      <Text>{color || '-'}</Text>
+    </HStack>
   );
 };
 
 const Item = () => {
   const { id } = useParams();
+  const history = useNavigate();
   const { data: item, status } = useGetItem(id);
-  useDocumentTitle(status === 'success' ? item.data.referencia : 'Item');
-  const {isLoading, value} = usePermissao('item.change_item');
+  const { data: reservas } = useGetItensReservas({ id, page: 1 });
+  const { isLoading, value } = usePermissao('item.change_item');
+  useDocumentTitle(status === 'success' ?item.data.referencia : 'Item');
 
-  if (status === 'loading' || isLoading ) return <DisplayText>Carregando...</DisplayText>;
+  if (status === 'loading' || isLoading) {
+    return (
+      <Stack spacing={6} p={6}>
+        <LoadingSkeleton type="profile" />
+        <LoadingSkeleton rows={6} />
+      </Stack>
+    );
+  }
+
+  if (status === 'error') {
+    return <DisplayText>Não foi possível carregar o item.</DisplayText>;
+  }
 
   const {
     ativo,
     is_alugado,
     is_lavanderia,
-    url,
     referencia,
     anunciante,
     anunciante_nome,
     valor_aluguel,
     valor_caucao,
+    valor_lavanderia,
     data_entrada,
     tamanho,
     marca,
     descricao,
-    size
+    cor
   } = item.data;
+  const reservationResults = reservas?.data?.results || [];
+  const statusLabel = getItemStatus(item.data);
+  const images = mapItemImages(item.data);
 
   return (
-    <Stack spacing={4} p={4}>
+    <Stack spacing={6} p={6}>
+      <PageHeader
+        title={referencia}
+        description="Detalhes do item"
+        backLabel="Voltar para itens"
+        onBack={() => history('/itens')}
+        secondaryActions={
+          value && (
+            <HStack>
+              <Button as={RouterLink} to={`/aluguel/form?item=${id}`} leftIcon={<FaPlus />}>
+                Criar reserva
+              </Button>
+              <Button as={RouterLink} to="form" variant="outline" leftIcon={<FaEdit />}>
+                Editar
+              </Button>
+              <AcoesButton data={item.data} />
+            </HStack>
+          )
+        }
+      />
       {!ativo && (
         <Alert status="info">
           <AlertIcon />
-          Esse item está desativado.
+          Esse item esta desativado.
         </Alert>
       )}
       {is_alugado && (
         <Alert status="warning">
           <AlertIcon />
-          Esse item está alugado.
+          Esse item esta alugado.
         </Alert>
       )}
       {is_lavanderia && (
         <Alert status="warning">
           <AlertIcon />
-          Esse item está na lavanderia.
+          Esse item esta na lavanderia.
         </Alert>
       )}
-      <Grid templateColumns="60% 40%">
-        <Box maxH="400px" display="flex" pr={6}>
-          <Image
-          fit="scale-down" htmlWidth={size.width} htmlHeight={size.height} src={url}
-          ignoreFallback
-          />
-        </Box>
-        <Fieldset
-          label={referencia}
-          labelFontWeight="bold"
-          rightComponent={value?AcoesButton:null}
-          rightComponentProps={{ data: item.data }}
-        >
-          <Control label="Anunciante">
-            <ControlLink to={`/anunciantes/${anunciante}`}>
-              {anunciante_nome}
-            </ControlLink>
-          </Control>
-          <Control label="Aluguel">
-            {valor_aluguel ? (
-              <ControlText>{formatCurrency(valor_aluguel)}</ControlText>
-            ) : (
-              <ControlNull />
-            )}
-          </Control>
-          <Control label="Caução">
-            {valor_caucao ? (
-              <ControlText>{formatCurrency(valor_caucao)}</ControlText>
-            ) : (
-              <ControlNull />
-            )}
-          </Control>
-          <Control label="Entrada">
-            {data_entrada ? (
-              <ControlText>{formatDate(data_entrada)}</ControlText>
-            ) : (
-              <ControlNull />
-            )}
-          </Control>
-          <Control label="Tamanho">
-            <ControlText>{tamanho}</ControlText>
-          </Control>
-          <Control label="Marca">
-            <ControlText>{marca}</ControlText>
-          </Control>
-          <Control label="Descrição">
-            <ControlText>{descricao}</ControlText>
-          </Control>
-        </Fieldset>
+      <Grid templateColumns={['1fr', '1fr', '360px 1fr']} gap={6} alignItems="start">
+        <Stack spacing={5}>
+          <SectionCard>
+            <ImageGallery images={images} alt={referencia} />
+            <Divider />
+            <HStack justify="space-between">
+              <StatusBadge status={statusLabel} />
+              <Text color="text.secondary" fontSize="sm">
+                Pronto para locação
+              </Text>
+            </HStack>
+            <Stack spacing={2}>
+              <Text color="text.secondary" fontSize="sm" fontWeight="700">
+                Tags rapidas
+              </Text>
+              <HStack wrap="wrap">
+                <CategoryBadge category={getItemCategory(item.data)} />
+                {cor && <CategoryBadge category={cor}>{cor}</CategoryBadge>}
+                {valor_aluguel && <CategoryBadge category="Premium">Premium</CategoryBadge>}
+              </HStack>
+            </Stack>
+          </SectionCard>
+        </Stack>
+        <Stack spacing={5}>
+          <SimpleGrid columns={[1, 1, 3]} spacing={4}>
+            <MetricCard
+              icon={FaCalendarAlt}
+              title="Total de reservas"
+              value={reservas?.data?.count ?? '-'}
+              description="Historico do item"
+            />
+            <MetricCard
+              icon={FaDollarSign}
+              title="Total faturado"
+              value={reservationResults.length ?formatCurrency(calculateTotalRevenue(reservationResults)) : '-'}
+              description="Pagina atual"
+            />
+            <MetricCard
+              icon={FaTshirt}
+              title="Reservas ativas"
+              value={reservationResults.length ?calculateActiveReservations(reservationResults) : '-'}
+              description="Em andamento"
+            />
+          </SimpleGrid>
+          <SimpleGrid columns={[1, 1, 2]} spacing={5}>
+            <SectionCard title="Informações do item" icon={FaTag}>
+              <Stack spacing={3}>
+                <InfoRow label="Referência">{referencia}</InfoRow>
+                <InfoRow label="Categoria">{getItemCategory(item.data)}</InfoRow>
+                <InfoRow label="Anunciante">
+                  {anunciante ?(
+                    <Text as={RouterLink} to={`/anunciantes/${anunciante}`} color="brand.500">
+                      {anunciante_nome}
+                    </Text>
+                  ) : (
+                    anunciante_nome
+                  )}
+                </InfoRow>
+                <InfoRow label="Cor">
+                  <ColorValue color={cor} />
+                </InfoRow>
+                <InfoRow label="Tamanho">{tamanho}</InfoRow>
+              </Stack>
+            </SectionCard>
+            <SectionCard title="Descrição" icon={FaInfoCircle}>
+              <Text color="text.primary">{descricao || 'Nenhuma descrição registrada.'}</Text>
+            </SectionCard>
+            <SectionCard title="Lavanderia e conservacao" icon={FaTshirt}>
+              <Stack spacing={3}>
+                <InfoRow label="Estado atual">{is_lavanderia ?'Na lavanderia' : 'Excelente'}</InfoRow>
+                <InfoRow label="Valor lavanderia">{valor_lavanderia ?formatCurrency(valor_lavanderia) : '-'}</InfoRow>
+                <InfoRow label="Cuidados">Lavar a seco. Evitar atrito em superficies asperas. Guardar pendurado.</InfoRow>
+              </Stack>
+            </SectionCard>
+            <SectionCard title="Caracteristicas" icon={FaInfoCircle}>
+              <Stack spacing={3}>
+                <InfoRow label="Marca">{marca}</InfoRow>
+                <InfoRow label="Entrada">{data_entrada ?formatDate(data_entrada) : '-'}</InfoRow>
+                <InfoRow label="Valor do aluguel">{valor_aluguel ?formatCurrency(valor_aluguel) : '-'}</InfoRow>
+                <InfoRow label="Caução">{valor_caucao ?formatCurrency(valor_caucao) : '-'}</InfoRow>
+              </Stack>
+            </SectionCard>
+          </SimpleGrid>
+        </Stack>
       </Grid>
-      <Tabs />
+      <SectionCard>
+        <Tabs />
+      </SectionCard>
     </Stack>
   );
 };

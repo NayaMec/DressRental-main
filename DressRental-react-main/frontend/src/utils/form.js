@@ -6,23 +6,23 @@ import { format, parseISO, isValid } from 'date-fns';
 
 export const prepareInputValues = data =>
   mapValues(data, fieldValue =>
-    !fieldValue && !isBoolean(fieldValue) ? '' : fieldValue
+    !fieldValue && !isBoolean(fieldValue) ?'' : fieldValue
   );
 
 export const prepareInputCurrencyValue = value =>
-  value ? value.replace('.', ',') : '';
+  value ?value.replace('.', ',') : '';
 
 export const prepareInputPercentValue = value =>
-  value ? `${(parseFloat(value) * 100).toFixed(2)}`.replace('.', ',') : '';
+  value ?`${(parseFloat(value) * 100).toFixed(2)}`.replace('.', ',') : '';
 
 export const prepareInputDateValue = (value, path) => {
-  const _value = path ? get(value, path) : value;
+  const _value = path ?get(value, path) : value;
   const data = parseISO(_value);
-  return isValid(data) ? format(data, 'yyy-MM-dd') : '';
+  return isValid(data) ?format(data, 'yyy-MM-dd') : '';
 };
 
 export const prepareInputBooleanValue = value => {
-  return isBoolean(value) ? `${value}` : '';
+  return isBoolean(value) ?`${value}` : '';
 };
 
 export const prepareInputFileValue = async urlValue => {
@@ -41,15 +41,15 @@ export const prepareInputFileValue = async urlValue => {
 };
 
 export const prepareOutputValues = (data, defaultValue=null) =>
-  mapValues(data, fieldValue => (isEmpty(fieldValue) ? defaultValue : fieldValue));
+  mapValues(data, fieldValue => (isEmpty(fieldValue) ?defaultValue : fieldValue));
 
 export const prepareOutputCurrencyValue = value =>
-  value ? value.replace('.', '').replace(',', '.') : null;
+  value ?value.replace('.', '').replace(',', '.') : null;
 
 export const prepareOutputPercentValue = value =>
-  value ? (parseFloat(value.replace(',', '.')) / 100).toFixed(4) : null;
+  value ?(parseFloat(value.replace(',', '.')) / 100).toFixed(4) : null;
 
 export const prepareOutputDateValue = value => {
   const data = parseISO(value);
-  return isValid(data) ? format(data, 'yyy-MM-dd') : null;
+  return isValid(data) ?format(data, 'yyy-MM-dd') : null;
 };

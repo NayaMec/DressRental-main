@@ -67,7 +67,7 @@ const Caixa = () => {
     <Stack p={4} spacing={4}>
       <Flex>
         <Heading size="lg">
-          {isTabPendente ? '-' : formatDate(dataReferencia)}
+          {isTabPendente ?'-' : formatDate(dataReferencia)}
         </Heading>
         <DatePaginator
           isDisabled={isTabPendente}

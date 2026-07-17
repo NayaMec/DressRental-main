@@ -78,7 +78,7 @@ const CardLavanderia = ({ value, permission }) => {
         <StatusLavanderia value={status} />
       </Control>
       <Control label="Item">
-        {!isEmpty(item_referencia) ? (
+        {!isEmpty(item_referencia) ?(
           <ControlLink to={`/itens/${item}`}>{item_referencia}</ControlLink>
         ) : (
           <ControlNull />
@@ -163,7 +163,7 @@ const Lavanderia = () => {
               loadingText="Indo para Lavanderia"
               colorScheme="green"
               onClick={() =>
-                empresa ? handleIr(empresa) : onOpenEscolherEmpresa()
+                empresa ?handleIr(empresa) : onOpenEscolherEmpresa()
               }
             >
               Ir para Lavanderia

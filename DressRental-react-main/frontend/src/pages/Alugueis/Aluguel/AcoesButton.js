@@ -82,7 +82,7 @@ const AcoesButton = ({ aluguel }) => {
           values.pagamentos_cliente &&
           values.pagamentos_cliente.map(pagamentoCliente => ({
             id: pagamentoCliente.id,
-            tipo: pagamentoCliente.tipo ? pagamentoCliente.tipo.value : null,
+            tipo: pagamentoCliente.tipo ?pagamentoCliente.tipo.value : null,
             valor: prepareOutputCurrencyValue(pagamentoCliente.valor),
             data: prepareOutputDateValue(pagamentoCliente.data)
           }))

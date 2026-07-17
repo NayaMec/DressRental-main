@@ -110,7 +110,7 @@ const Formulario = () => {
 
   const isEditing = Boolean(id);
 
-  useDocumentTitle(isEditing ? 'Editar Anunciante' : 'Nova Anunciante');
+  useDocumentTitle(isEditing ?'Editar Anunciante' : 'Nova Anunciante');
 
   const isLoadingUfs = statusUfs === 'loading';
 
@@ -138,7 +138,7 @@ const Formulario = () => {
 
   if (isEditing && status === 'loading') return <DisplayText>Carregando...</DisplayText>;
 
-  let defaultValues = prepareInputValues(anunciante ? anunciante.data : {});
+  let defaultValues = prepareInputValues(anunciante ?anunciante.data : {});
   if (defaultValues.data_nascimento) {
     defaultValues.data_nascimento = prepareInputDateValue(
       defaultValues.data_nascimento
@@ -154,7 +154,7 @@ const Formulario = () => {
   return (
     <Box p={4}>
       <Heading size="lg">
-        {isEditing ? anunciante.data.nome : 'Cadastro de Anunciante'}
+        {isEditing ?anunciante.data.nome : 'Cadastro de Anunciante'}
       </Heading>
       <Form
         defaultValues={defaultValues}

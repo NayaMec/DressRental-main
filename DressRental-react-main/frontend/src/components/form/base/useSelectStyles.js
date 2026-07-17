@@ -16,10 +16,10 @@ export default function useSelectStyles({
       borderRadius: sizes[1],
       colors: {
         ..._theme.colors,
-        primary: colors.blue['500'],
-        primary75: colors.gray['200'],
-        primary50: colors.gray['100'],
-        primary25: colors.gray['50'],
+        primary: colors.brand['400'],
+        primary75: colors.brand['100'],
+        primary50: colors.brand['50'],
+        primary25: colors.brand['50'],
         danger: colors.red['500'],
         dangerLight: colors.red['300']
       }
@@ -38,7 +38,9 @@ export default function useSelectStyles({
     },
     control: (provided, state) => {
       const _styles = {
-        borderColor: colors.gray[200]
+        borderColor: colors.gray[200],
+        borderRadius: radii.md,
+        color: colors.text.primary
       };
 
       const hoverStyles = {
@@ -53,9 +55,9 @@ export default function useSelectStyles({
       }
 
       if (state.isFocused) {
-        _styles.boxShadow = `0 0 0 1px ${colors.blue['500']}`;
-        _styles.borderColor = colors.blue['500'];
-        hoverStyles.borderColor = colors.blue['500'];
+        _styles.boxShadow = '0 0 0 3px rgba(233, 95, 106, 0.18)';
+        _styles.borderColor = colors.brand['400'];
+        hoverStyles.borderColor = colors.brand['400'];
       }
 
       if (isInvalid) {
@@ -67,7 +69,7 @@ export default function useSelectStyles({
       if (size === 'sm') {
         _styles.height = sizes['8'];
         _styles.minHeight = sizes['8'];
-        _styles.borderRadius = radii.sm;
+        _styles.borderRadius = radii.md;
         _styles.fontSize = fontSizes.sm;
       }
 
@@ -106,14 +108,14 @@ export default function useSelectStyles({
     },
     multiValueLabel: _styles => ({
       ..._styles,
-      color: getColorValue ? 'white' : _styles.color
+      color: getColorValue ?'white' : _styles.color
     }),
     multiValue: (_styles, { data }) => {
       return {
         ..._styles,
-        color: getColorValue ? 'white' : _styles.color,
+        color: getColorValue ?'white' : _styles.color,
         backgroundColor: getColorValue
-          ? getColorValue(data)
+          ?getColorValue(data)
           : _styles.backgroundColor
       };
     }

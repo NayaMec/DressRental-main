@@ -20,7 +20,7 @@ const FormControlSelectCliente = ({ isEditing, defaultValue, ...rest }) => {
   const options = React.useMemo(
     () =>
       idCliente
-        ? cliente && [{ value: cliente.data.id, label: cliente.data.nome }]
+        ?cliente && [{ value: cliente.data.id, label: cliente.data.nome }]
         : clientes &&
           clientes.data.map(({ id, nome }) => ({
             value: id,

@@ -23,8 +23,8 @@ const ControlEndereco = ({ vendedora }) => {
       {logradouro && <ControlText>{logradouro}</ControlText>}
       {hasLocalizacao && (
         <ControlText>{`${bairro || ''}${
-          cidade ? `${bairro ? ', ' : ''}${cidade}` : ''
-        }${uf ? `${bairro || cidade ? ' - ' : ''}${uf}` : ''}`}</ControlText>
+          cidade ?`${bairro ?', ' : ''}${cidade}` : ''
+        }${uf ?`${bairro || cidade ?' - ' : ''}${uf}` : ''}`}</ControlText>
       )}
       {cep && <ControlText>{cep}</ControlText>}
     </Stack>
@@ -44,7 +44,7 @@ const TabContentSobre = ({ vendedora }) => {
         <ControlEndereco vendedora={vendedora} />
       </ControlLarger>
       <ControlLarger label="Data Nascimento">
-        {vendedora.data_nascimento ? (
+        {vendedora.data_nascimento ?(
           <ControlText>{formatDate(vendedora.data_nascimento)}</ControlText>
         ) : (
           <ControlNull />

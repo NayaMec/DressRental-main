@@ -18,11 +18,11 @@ const reducer = (state = initialState, action) => {
         ...state,
         storedValue:
           action.payload instanceof Function
-            ? state.storedValue
+            ?state.storedValue
             : action.payload,
         isFunctionValue: action.payload instanceof Function,
         functionValue:
-          action.payload instanceof Function ? action.payload : null
+          action.payload instanceof Function ?action.payload : null
       };
     }
     case Types.STORE_VALUE_FROM_FUNCTION: {

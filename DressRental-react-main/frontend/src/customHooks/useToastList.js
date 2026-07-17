@@ -12,7 +12,7 @@ const useToastList = () => {
       return;
     } 
     const description = Object.keys(messages).length
-      ? Object.keys(messages).map((error, i) => (
+      ?Object.keys(messages).map((error, i) => (
           <Text key={i} fontSize="sm" pt={1}>
             {error&&error+': '}{messages[error]}
           </Text>

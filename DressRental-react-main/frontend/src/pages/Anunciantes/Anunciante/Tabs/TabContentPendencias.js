@@ -76,19 +76,19 @@ const TableRowPendencia = ({ item, anuncianteId }) => {
   };
 
   const dataRetirada = item.aluguel_data_retirada
-    ? formatDate(item.aluguel_data_retirada)
+    ?formatDate(item.aluguel_data_retirada)
     : '';
 
   const dataEvento = item.aluguel_data_evento
-    ? formatDate(item.aluguel_data_evento)
+    ?formatDate(item.aluguel_data_evento)
     : '';
 
   const dataDevolucao = item.aluguel_data_devolucao
-    ? formatDate(item.aluguel_data_devolucao)
+    ?formatDate(item.aluguel_data_devolucao)
     : '';
 
   const valorPrevistoAnunciante = item.total_pagamento_anunciante
-    ? formatCurrency(item.total_pagamento_anunciante)
+    ?formatCurrency(item.total_pagamento_anunciante)
     : '—';
 
   return (
@@ -98,7 +98,7 @@ const TableRowPendencia = ({ item, anuncianteId }) => {
         <TableData>{dataEvento}</TableData>
         <TableData>
           {item.valor_previsto_cliente
-            ? formatCurrency(item.valor_previsto_cliente)
+            ?formatCurrency(item.valor_previsto_cliente)
             : '—'}
         </TableData>
         <TableData>{valorPrevistoAnunciante}</TableData>
@@ -196,7 +196,7 @@ const TabContentPendencias = ({ id }) => {
           </TableRow>
         </TableHead>
         <TableBodyZebra>
-          {pendencias.data.results.length === 0 ? (
+          {pendencias.data.results.length === 0 ?(
             <TableRow>
               <TableData colSpan="7">Nenhuma informação disponível</TableData>
             </TableRow>

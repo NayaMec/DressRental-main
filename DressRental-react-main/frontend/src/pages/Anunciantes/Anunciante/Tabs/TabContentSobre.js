@@ -48,12 +48,12 @@ const TabContentSobre = ({ anunciante }) => {
         <ControlText>{cpf}</ControlText>
       </Control>
       <Control label="Endereço" alignItems="start">
-        {hasEndereco ? (
+        {hasEndereco ?(
           <Stack spacing={0}>
             {logradouro && <ControlText>{logradouro}</ControlText>}
             {!isEmpty(localizacao) && (
               <ControlText>{`${join(localizacao, ', ')}${
-                uf ? ` - ${uf}` : ''
+                uf ?` - ${uf}` : ''
               }`}</ControlText>
             )}
 
@@ -64,14 +64,14 @@ const TabContentSobre = ({ anunciante }) => {
         )}
       </Control>
       <Control label="Data de Nascimento">
-        {data_nascimento ? (
+        {data_nascimento ?(
           <ControlText>{formatDate(data_nascimento)}</ControlText>
         ) : (
           <ControlNull />
         )}
       </Control>
       <Control label="Contrato">
-        {has_contrato ? (
+        {has_contrato ?(
           <ControlLink onClick={baixarContrato}>Visualizar</ControlLink>
         ) : (
           <ControlText>—</ControlText>
